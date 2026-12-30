@@ -1,0 +1,681 @@
+<!DOCTYPE html>
+<html lang="en-GB"><head><meta charset="utf-8"><meta name="viewport" content="width=device-width,initial-scale=1">
+<title>Dynamic Theory, an overview: Supplementary Materials</title>
+<meta name="description" content="Supplementary Materials for the overview of Dynamic Theory: the step from the laws of thermodynamics to space-time, with its checks.">
+<link rel="canonical" href="https://dsteele3141.github.io/Dynamic-Theory-Overview/webpages/supplement.html">
+<meta property="og:type" content="website"><meta property="og:site_name" content="Dynamic Theory: an overview">
+<meta property="og:title" content="Dynamic Theory, an overview: Supplementary Materials"><meta property="og:description" content="Supplementary Materials for the overview of Dynamic Theory: the step from the laws of thermodynamics to space-time, with its checks.">
+<meta property="og:url" content="https://dsteele3141.github.io/Dynamic-Theory-Overview/webpages/supplement.html"><meta name="claude:search" content="Supplementary Materials of a physics paper as a web page: the derivation of space-time from the laws of thermodynamics, and an index from tags to SageMath scripts and Lean modules.">
+<link rel="preconnect" href="https://fonts.googleapis.com"><link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
+<link href="https://fonts.googleapis.com/css2?family=Inter:wght@400;600&family=Libre+Caslon+Text&display=swap" rel="stylesheet">
+<style>@font-face{font-family:'Libre Caslon Text';src:local('Cambria'),local('Times New Roman'),local('Liberation Serif'),local('DejaVu Serif');unicode-range:U+00B2-00B3,U+00B9,U+2070-209F}:root{color-scheme:light dark;--bg:light-dark(#ffffff,#0d1416);--ink:light-dark(#14161a,#e8ecec);--mut:light-dark(#4a5258,#a9b4b6);--ac:light-dark(#0b5d63,#5fc1c8);--field:light-dark(#e6f1f1,#12272a);--rule:light-dark(#d5dcdd,#2a3a3d);--warn:light-dark(#fff4e0,#2b2214)}
+*{box-sizing:border-box;min-width:0}
+body{margin:0;background:var(--bg);color:var(--ink);font:17px/1.6 'Libre Caslon Text',Georgia,serif;overflow-x:clip}
+main{max-width:48rem;margin:0 auto;padding:1rem 1.2rem 4rem}main.wide{max-width:76rem}
+a{color:var(--ac)}code{font-size:.86em;overflow-wrap:anywhere}
+h1,h2,h3{font-weight:400;line-height:1.2}h1{font-size:1.9rem;margin:1.4rem 0 .4rem}
+section.level1>h1{font-size:1.45rem;margin:2.4rem 0 .5rem;border-top:1px solid var(--rule);padding-top:1rem}
+section.level2>h2{font-size:1.15rem;margin:1.6rem 0 .4rem}
+.secno{color:var(--ac);margin-right:.2em}
+.ttl .meta,.how,.cov{font:14.5px/1.5 Inter,system-ui,sans-serif;color:var(--mut)}
+.lede{font-size:1.15rem}
+.abstract{background:var(--field);padding:.6rem 1rem;border-radius:6px;margin:1rem 0}.abstract p{display:inline}
+.errata{border:1px solid #d9a63a;background:var(--warn);padding:.5em 1em;border-radius:6px;margin:1em 0;font:15px/1.5 Inter,system-ui,sans-serif}.errata summary{cursor:pointer}
+.down{display:flex;flex-wrap:wrap;gap:.3rem 1.1rem;font:13px/1.5 Inter,system-ui,sans-serif;background:var(--field);border-radius:6px;padding:.45rem .7rem;margin:.2rem 0 1rem}
+.down b{color:var(--ac);font-weight:600;margin-right:.2rem}
+a.tag{font:600 .8em Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap}
+a.exl{font:600 11px Inter,system-ui,sans-serif;text-decoration:none;white-space:nowrap;margin-left:.3em}
+a.flag{font:600 12px Inter,system-ui,sans-serif;color:#9a5b00;text-decoration:none;white-space:nowrap;background:var(--warn);border-radius:3px;padding:0 .3em}
+:target{scroll-margin-top:1rem}section:target>h1,section:target>h2,tr:target{background:var(--field)}
+table{border-collapse:collapse;width:100%;font:14px/1.45 Inter,system-ui,sans-serif;margin:1rem 0}
+th,td{border-bottom:1px solid var(--rule);padding:.35rem .5rem;vertical-align:top;text-align:left}
+tr.g th{font:400 1.1rem 'Libre Caslon Text',Georgia,serif;color:var(--ac);padding-top:1.2rem}
+caption{caption-side:top;text-align:left;color:var(--mut);padding-bottom:.4rem}
+.scroll{overflow-x:auto}figure{margin:1.5rem 0}figure img{max-width:100%;height:auto;background:#fff}figcaption{font-size:.9em;color:var(--mut)}
+mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden}
+#refs{font-size:.9em}.mut{color:var(--mut);font-size:.9em}
+.levels li{margin:.5em 0}
+.bars{font:14px/1.3 Inter,system-ui,sans-serif;margin:1rem 0}
+.bar{display:grid;grid-template-columns:11rem minmax(0,1fr) 5.5rem;gap:.2rem .7rem;align-items:center;padding:.25rem 0}
+.bl{font-weight:600}.bt{background:repeating-linear-gradient(90deg,transparent 0 calc(20% - 1px),var(--rule) calc(20% - 1px) 20%);height:14px;border-radius:2px}
+.bf{display:block;height:14px;background:var(--ac);border-radius:0 4px 4px 0}.bv{text-align:right;font-variant-numeric:tabular-nums}
+.bn{grid-column:2/4;color:var(--mut);font-size:12.5px}
+.recip svg{width:100%;max-width:640px;height:auto}.recip .box{fill:var(--field);stroke:var(--rule)}.recip .box.acc{stroke:var(--ac);stroke-width:2}
+.recip text{fill:var(--ink)}.recip .sm{font-size:12px;fill:var(--mut)}.recip .ln{fill:none;stroke:var(--ac);stroke-width:2}.recip svg a:hover .box{stroke:var(--ac);stroke-width:2}.recip svg a{cursor:pointer}
+.codemap td:first-child,.codemap th{white-space:nowrap}
+@media(max-width:600px){.bar{grid-template-columns:7rem minmax(0,1fr) 4.5rem}table{font-size:13px}.stack thead{display:none}.stack tr{display:grid;padding-block:8px}.stack td{border:0;padding:2px 0}.stack tr.g{display:block}}
+footer{color:var(--mut);font:13px Inter,system-ui,sans-serif;border-top:1px solid var(--rule);margin-top:3rem;padding-top:1rem}
+.bridge{display:grid;grid-template-columns:repeat(5,minmax(0,1fr));border-bottom:1px solid var(--rule,#d5dcdd);background:var(--bg,#fff);font:14px/1.35 Inter,system-ui,sans-serif}
+.bridge a{display:block;padding:.55rem .8rem;text-decoration:none;color:inherit;border-right:1px solid var(--rule,#d5dcdd)}
+.bridge a:last-child{border-right:0}.bridge a.here{background:var(--field,#e6f1f1)}
+.bridge b{display:block;color:var(--ac,#0b5d63);font-size:12px;text-transform:uppercase;letter-spacing:.05em}
+@media(max-width:700px){.bridge{grid-template-columns:repeat(3,minmax(0,1fr))}.bridge span{display:none}.bridge a{padding:.45rem .5rem;border-bottom:1px solid var(--rule,#d5dcdd)}}
+html,body{max-width:100%;overflow-x:hidden}img,svg,video{max-width:100%;height:auto}
+main,article,section,p,li,td{overflow-wrap:anywhere}mjx-container[display="true"]{overflow-x:auto;overflow-y:hidden;max-width:100%}
+table{max-width:100%}
+.eqcode{display:block;margin:-.2em 0 .9em;text-align:right;font:12.5px/1.5 Inter,system-ui,sans-serif;color:#5b6b6d}
+.eqcode a{white-space:nowrap}.eqcode code{font-size:11.5px}
+a.equp{font:12px Inter,system-ui,sans-serif;white-space:nowrap;margin-left:.3em}</style><script>window.MathJax={tex:{tags:"none"},svg:{fontCache:"global"},startup:{pageReady:()=>MathJax.startup.defaultPageReady().then(()=>{const t=location.hash&&document.getElementById(decodeURIComponent(location.hash.slice(1)));if(t)t.scrollIntoView();})}};</script>
+<script defer src="https://cdn.jsdelivr.net/npm/mathjax@3.2.2/es5/tex-svg.js"></script></head>
+<body><nav class="bridge" aria-label="Levels: paper, supplement, explainer, code"><a href="index.html"><b>Home</b><span>four levels, linked both ways</span></a><a href="manuscript.html"><b>Paper</b><span>the paper, as a web page</span></a><a href="supplement.html" class="here" aria-current="page"><b>Supplement</b><span>each step and its code</span></a><a href="explainer.html"><b>Explainer</b><span>three reading levels</span></a><a href="code.html"><b>Code map</b><span>each check, up to the paper</span></a></nav>
+<main>
+<header class="ttl"><h1>Dynamic Theory: an overview. From the first law of thermodynamics to the sectors of physics: Supplementary Materials</h1>
+<p class="meta">Douglas Steele · the Supplementary Materials of the paper (posted on Preprints.org, December 2026, v1, <a href="https://www.preprints.org/manuscript/202612.3420/v1">doi:10.20944/preprints202612.3420.v1</a>), as a web page</p>
+<p class="how">Each tag such as <a class="tag" href="code.html#mod-L2">[L2]</a> links down to that step’s row in the code map. Under each heading, <b>Paper ↑</b> leads back to the paper.</p>
+</header>
+<div class="center">
+<p><span><strong>Dynamic Theory: an overview.<br />
+From the <a class="wk" href="https://en.wikipedia.org/wiki/First_law_of_thermodynamics" title="Energy is conserved when heat and work are both counted. (Wikipedia: First law of thermodynamics)" target="_blank" rel="noopener">first law</a> of thermodynamics to the sectors of physics</strong></span><br />
+<span>Supplementary Materials</span><br />
+<span>Douglas Steele</span><br />
+<span>© 2026 Douglas Steele. Licensed under <a href="https://creativecommons.org/licenses/by/4.0/">CC BY 4.0</a>.</span></p>
+</div>
+<hr />
+<section id="sec:purpose" class="level1"><h1><span class="secno">S1</span> Purpose and reproduction</h1>
+<p>These Supplementary Materials accompany the article of the same title. The article can be read without them. They contain four things: the derivation of space-time from the laws of thermodynamics, step by step (section <a href="#sec:chain" class="xref">S3</a>); a table that connects the equations of Williams’ original treatment to the papers that use them (section <a href="#sec:link" class="xref">S4</a>); the errors found in the printed sources, with their corrections (section <a href="#sec:errata" class="xref">S5</a>); and Williams’ own proposals in their original form (section <a href="#sec:proposals" class="xref">S6</a>). The derivations of the individual sectors are in the papers of the series <span class="citation" data-cites="steele2026srem steele2026grsm steele2026ym steele2026fep steele2026bplus steele2026bhe steele2026conf steele2026cp">(<a href="#ref-steele2026srem" role="doc-biblioref">Steele 2026g</a>, <a href="#ref-steele2026grsm" role="doc-biblioref">2026f</a>, <a href="#ref-steele2026ym" role="doc-biblioref">2026h</a>, <a href="#ref-steele2026fep" role="doc-biblioref">2026e</a>, <a href="#ref-steele2026bplus" role="doc-biblioref">2026a</a>, <a href="#ref-steele2026bhe" role="doc-biblioref">2026b</a>, <a href="#ref-steele2026conf" role="doc-biblioref">2026d</a>, <a href="#ref-steele2026cp" role="doc-biblioref">2026c</a>)</span> and are not repeated.</p>
+<p><strong>Sources.</strong> “The report” is the Los Alamos report of 1980 <span class="citation" data-cites="williams1980">(<a href="#ref-williams1980" role="doc-biblioref">Williams 1980</a>)</span> and “the book” the monograph of 2011 <span class="citation" data-cites="williams2011">(<a href="#ref-williams2011" role="doc-biblioref">Williams 2011</a>)</span>. A shorter account is in a journal article of 2001 <span class="citation" data-cites="williams2001">(<a href="#ref-williams2001" role="doc-biblioref">Williams 2001</a>)</span>. Where they differ, the latest is followed.</p>
+<p><strong>Code.</strong> Tags in square brackets, <b>[<a class="tag" href="code.html#mod-L1" title="Code map for L1">L1</a>]</b> to <b>[<a class="tag" href="code.html#mod-L6" title="Code map for L6">L6</a>]</b>, refer to Table <a href="#tab:index" class="xref">S4</a>, which names the SageMath <span class="citation" data-cites="sagemath">(<a href="#ref-sagemath" role="doc-biblioref">The Sage Developers 2026</a>)</span> scripts and <a class="wk" href="https://en.wikipedia.org/wiki/Lean_(proof_assistant)" title="A program that checks every step of a mathematical proof. (Wikipedia: Lean)" target="_blank" rel="noopener">Lean</a> 4 <span class="citation" data-cites="lean4">(<a href="#ref-lean4" role="doc-biblioref">Moura and Ullrich 2021</a>)</span> modules that check each step. They use the tags of <span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span> and are in the folder <code>Layer1</code> of its public repository, <a href="https://github.com/dsteele3141/Dynamic-Theory-GR-SM" class="uri">https://github.com/dsteele3141/Dynamic-Theory-GR-SM</a>, release v1.1-cpc, with the output of each run. Each Sage check is an assertion, so a failed identity stops the script. The Lean proofs use the library Mathlib <span class="citation" data-cites="mathlib2020">(<a href="#ref-mathlib2020" role="doc-biblioref">The mathlib Community 2020</a>)</span>. The code checks the mathematics that follows from the inputs. The inputs are physical statements, and are listed at the start of each step.</p>
+<p><strong>Notation.</strong> <span class="math inline">\(q\)</span> is a generalised coordinate, <span class="math inline">\(v=\dot q\)</span> its velocity and <span class="math inline">\(F\)</span> the conjugate force. <span class="math inline">\({d\mkern-7mu\mathchar&#39;26\mkern-2mu}E\)</span> is the energy exchanged, which is not the differential of a function. <span class="math inline">\(\sigma\)</span> labels the surfaces on which <span class="math inline">\({d\mkern-7mu\mathchar&#39;26\mkern-2mu}E=0\)</span>. The <a class="wk" href="https://en.wikipedia.org/wiki/Integrating_factor" title="A factor that turns a path-dependent quantity into the change of a function. (Wikipedia: Integrating factor)" target="_blank" rel="noopener">integrating factor</a> of mechanics is <span class="math inline">\(\phi(v)\)</span>. It is to be distinguished from the <a class="wk" href="https://en.wikipedia.org/wiki/Gauge_theory" title="A theory that is unchanged when a unit or a phase is chosen differently at each point. (Wikipedia: Gauge theory)" target="_blank" rel="noopener">gauge vector</a>, <span class="math inline">\(\phi_k\)</span>, which always carries an index. Three quantities that are easily confused have separate symbols: the <a class="wk" href="https://en.wikipedia.org/wiki/Entropy" title="A measure of how many arrangements a state allows; it does not decrease in an isolated system. (Wikipedia: Entropy)" target="_blank" rel="noopener">entropy</a> of heat, which appears only in comparisons; the <a class="wk" href="https://en.wikipedia.org/wiki/State_function" title="A quantity fixed by the present state, whatever the history. (Wikipedia: State function)" target="_blank" rel="noopener">state function</a> of the <a class="wk" href="https://en.wikipedia.org/wiki/First_law_of_thermodynamics" title="Energy is conserved when heat and work are both counted. (Wikipedia: First law of thermodynamics)" target="_blank" rel="noopener">first law</a> of mechanics, <span class="math inline">\(S\)</span>; and the proper length <span class="math inline">\(s\)</span> accumulated along a path in space-time, which in the mechanical sector is called the entropy. In the report the last is written <span class="math inline">\(q^0\)</span>.</p>
+</section>
+<section id="sec:laws" class="level1"><h1><span class="secno">S2</span> The three laws</h1>
+<p>The laws are those of thermodynamics, written for a system that can exchange both heat and mechanical work.</p>
+<p><strong><a class="wk" href="https://en.wikipedia.org/wiki/First_law_of_thermodynamics" title="Energy is conserved when heat and work are both counted. (Wikipedia: First law of thermodynamics)" target="_blank" rel="noopener">First law</a>.</strong> There is a <a class="wk" href="https://en.wikipedia.org/wiki/State_function" title="A quantity fixed by the present state, whatever the history. (Wikipedia: State function)" target="_blank" rel="noopener">function of state</a> <span class="math inline">\(U\)</span>, the internal energy, with <span id="eq:first" class="eqn" style="display:block;position:relative"><span class="math display">\[\label{eq:first}
+{d\mkern-7mu\mathchar&#39;26\mkern-2mu}E=dU+P\,dV-\bar F\cdot d\bar q .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S1)</span></span> For <span class="math inline">\(\bar F=0\)</span> this is the first law of thermodynamics as usually written. For <span class="math inline">\(P=0\)</span> it is the energy balance of mechanics, <span class="math inline">\({d\mkern-7mu\mathchar&#39;26\mkern-2mu}E=dU-\bar F\cdot d\bar q\)</span>, which is the case used in section <a href="#sec:chain" class="xref">S3</a>. The pressure term enters after the <a class="wk" href="https://en.wikipedia.org/wiki/Metric_tensor" title="The rule that gives the distance between neighbouring points. (Wikipedia: Metric tensor)" target="_blank" rel="noopener">metric</a> has been obtained, where it supplies the fifth coordinate <span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span>.</p>
+<p><strong><a class="wk" href="https://en.wikipedia.org/wiki/Second_law_of_thermodynamics" title="Total entropy does not decrease. (Wikipedia: Second law of thermodynamics)" target="_blank" rel="noopener">Second law</a>.</strong> In every neighbourhood of any state of a system there are states that cannot be reached from it by processes with <span class="math inline">\({d\mkern-7mu\mathchar&#39;26\mkern-2mu}E=0\)</span>. This is <a class="wk" href="https://en.wikipedia.org/wiki/Constantin_Carath%C3%A9odory" title="The second law stated as the existence of states that cannot be reached without exchange of heat. (Wikipedia: Carathéodory’s principle)" target="_blank" rel="noopener">Carathéodory’s</a> form <span class="citation" data-cites="caratheodory1909">(<a href="#ref-caratheodory1909" role="doc-biblioref">Carathéodory 1909</a>)</span>, applied to <span class="math inline">\({d\mkern-7mu\mathchar&#39;26\mkern-2mu}E\)</span> in place of heat. It gives an <a class="wk" href="https://en.wikipedia.org/wiki/Integrating_factor" title="A factor that turns a path-dependent quantity into the change of a function. (Wikipedia: Integrating factor)" target="_blank" rel="noopener">integrating factor</a> and a function of state <span class="math inline">\(S\)</span>, but no direction. The direction is a separate part of the law, stated by Clausius: in an actual process between two states the exchange divided by the factor is at most the change of <span class="math inline">\(S\)</span>, with equality when the process is reversible. Both parts are used below.</p>
+<p><strong>Third law.</strong> The state in which the integrating factor vanishes cannot be reached in a finite number of steps. For heat this is the <a class="wk" href="https://en.wikipedia.org/wiki/Thermodynamic_temperature" title="Temperature measured from absolute zero, defined without reference to any substance. (Wikipedia: Thermodynamic temperature)" target="_blank" rel="noopener">absolute zero</a> of temperature. For motion it is the absolute speed, which no massive body reaches.</p>
+</section>
+<section id="sec:chain" class="level1"><h1><span class="secno">S3</span> From the laws to space-time</h1>
+<section id="sec:L1" class="level2"><h2><span class="secno">S3.1</span> A universal integrating factor</h2><div class="down"><span><b>Paper ↑</b> <a href="manuscript.html#sec:intro">§1</a> <a href="manuscript.html#sec:map">§2</a> <a href="manuscript.html#sec:factor">§3.1</a> <a href="manuscript.html#sec:speed">§3.2</a> <a href="manuscript.html#sec:entropy">§3.4</a> <a href="manuscript.html#sec:gauge">§3.5</a> <a href="manuscript.html#sec:conclusions">§9</a></span><span><b>Explainer ↗</b> <a href="explainer.html#overview-chain">0 Overview: The step derived in full</a> · <a href="explainer.html#speed-factor">1 An absolute speed: One factor for every system</a> · <a href="explainer.html#speed-composite">1 An absolute speed: The premise follows if the pair has an integrating factor</a> · <a href="explainer.html#map-gateway1">5 The map: The first gateway: the laws become geometry</a> · <a href="explainer.html#speed-measure">1 An absolute speed: Measuring the factor</a> · <a href="explainer.html#time-two">3 Time and inertia: Two quantities called entropy</a></span><span><b>Code ↓</b> <a class="tag" href="code.html#mod-L1">L1</a></span></div>
+<p><strong>Inputs.</strong> The first and <a class="wk" href="https://en.wikipedia.org/wiki/Second_law_of_thermodynamics" title="Total entropy does not decrease. (Wikipedia: Second law of thermodynamics)" target="_blank" rel="noopener">second law</a>s; one premise, that the ratio of the <a class="wk" href="https://en.wikipedia.org/wiki/Integrating_factor" title="A factor that turns a path-dependent quantity into the change of a function. (Wikipedia: Integrating factor)" target="_blank" rel="noopener">integrating factors</a> of two systems that move at the same speed does not depend on that speed.</p>
+<p><a class="wk" href="https://en.wikipedia.org/wiki/Constantin_Carath%C3%A9odory" title="The second law stated as the existence of states that cannot be reached without exchange of heat. (Wikipedia: Carathéodory’s principle)" target="_blank" rel="noopener">Carathéodory’s</a> theorem states that if some states near every given state are inaccessible along curves with <span class="math inline">\({d\mkern-7mu\mathchar&#39;26\mkern-2mu}E=0\)</span>, then <span class="math inline">\({d\mkern-7mu\mathchar&#39;26\mkern-2mu}E\)</span> has an integrating factor, <span id="eq-2" class="eqn" style="display:block;position:relative"><span class="math display">\[{d\mkern-7mu\mathchar&#39;26\mkern-2mu}E=\lambda\,d\sigma ,\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S2)</span></span> with <span class="math inline">\(\sigma\)</span> a <a class="wk" href="https://en.wikipedia.org/wiki/State_function" title="A quantity fixed by the present state, whatever the history. (Wikipedia: State function)" target="_blank" rel="noopener">function of state</a>. For two variables such a factor always exists; for three or more its existence is the physical content of the second law. Here and up to equation <a href="#eq:S" class="xref">(S6)</a> the exchanges are reversible. The argument is local, in a region where <span class="math inline">\({d\mkern-7mu\mathchar&#39;26\mkern-2mu}E\neq0\)</span> and where <span class="math inline">\(\sigma\)</span> and the speed <span class="math inline">\(v\)</span> can serve as independent variables. In general <span class="math inline">\(\lambda\)</span> depends on both.</p>
+<p>Consider two systems that move at the same speed, with factors <span class="math inline">\(\lambda_1(\sigma_1,v)\)</span> and <span class="math inline">\(\lambda_2(\sigma_2,v)\)</span>. The premise is that <span class="math inline">\(\lambda_1/\lambda_2\)</span> does not depend on <span class="math inline">\(v\)</span> when <span class="math inline">\(\sigma_1\)</span> and <span class="math inline">\(\sigma_2\)</span> are fixed. Where neither factor vanishes, and with the signs of <span class="math inline">\(\sigma_i\)</span> chosen so that both are positive, <span id="eq-3" class="eqn" style="display:block;position:relative"><span class="math display">\[\frac{\partial}{\partial v}\ln\lambda_1(\sigma_1,v)=\frac{\partial}{\partial v}\ln\lambda_2(\sigma_2,v) .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S3)</span></span> The left side does not contain <span class="math inline">\(\sigma_2\)</span> and the right side does not contain <span class="math inline">\(\sigma_1\)</span>. Both are therefore functions of <span class="math inline">\(v\)</span> alone, the same function for the two systems. Integrating, <span id="eq:sep" class="eqn" style="display:block;position:relative"><span class="math display">\[\label{eq:sep}
+\lambda_i=\phi(v)\,f_i(\sigma_i),\qquad {d\mkern-7mu\mathchar&#39;26\mkern-2mu}E_i=\phi(v)\,f_i(\sigma_i)\,d\sigma_i .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S4)</span></span> Any third system can be compared with either, so one function <span class="math inline">\(\phi\)</span>, fixed up to a constant multiplier, serves them all. The multiplier is set by <span class="math inline">\(\phi(0)=1\)</span>.</p>
+<p>The premise follows if the second law also holds for the two systems together. Let them move at one speed without acting on each other, so that <span class="math inline">\(\sigma_1\)</span>, <span class="math inline">\(\sigma_2\)</span> and <span class="math inline">\(v\)</span> are independent and the exchanges add: <span class="math inline">\({d\mkern-7mu\mathchar&#39;26\mkern-2mu}E=\lambda_1d\sigma_1+\lambda_2d\sigma_2\)</span>. The second law for the composite gives <span class="math inline">\({d\mkern-7mu\mathchar&#39;26\mkern-2mu}E=\lambda\,d\sigma\)</span>. Then <span class="math inline">\(d\sigma=(\lambda_1/\lambda)d\sigma_1+(\lambda_2/\lambda)d\sigma_2\)</span>, so <span class="math inline">\(\sigma\)</span> is a function of <span class="math inline">\(\sigma_1\)</span> and <span class="math inline">\(\sigma_2\)</span> only, and so are its two derivatives <span class="math inline">\(\lambda_1/\lambda\)</span> and <span class="math inline">\(\lambda_2/\lambda\)</span>. Their quotient is then independent of <span class="math inline">\(v\)</span>, which is the premise. It is the step by which the <a class="wk" href="https://en.wikipedia.org/wiki/Thermodynamic_temperature" title="Temperature measured from absolute zero, defined without reference to any substance. (Wikipedia: Thermodynamic temperature)" target="_blank" rel="noopener">absolute temperature</a> is obtained for heat.</p>
+<p>The comparison needs systems whose <span class="math inline">\(\sigma\)</span> can change at fixed speed. A free body is not one of them: with <span class="math inline">\(F=0\)</span> and <span class="math inline">\(U=U(v)\)</span>, <span class="math inline">\(S\)</span> and <span class="math inline">\(v\)</span> vary together. It is given the same <span class="math inline">\(\phi\)</span> as the limit of a body on which the force becomes vanishingly small. <b>[<a class="tag" href="code.html#mod-L1" title="Code map for L1">L1</a>]</b></p>
+</section>
+<section id="sec:L2a" class="level2"><h2><span class="secno">S3.2</span> The absolute speed</h2>
+<p><strong>Inputs.</strong> Section <a href="#sec:L1" class="xref">S3.1</a>; one premise, that <span class="math inline">\(\phi\)</span> falls strictly with speed and reaches zero at a finite speed; the principle of relativity, that no inertial observer is privileged.</p>
+<p>At constant speed, between two surfaces <span class="math inline">\(\sigma_a\)</span> and <span class="math inline">\(\sigma_b\)</span>, equation <a href="#eq:sep" class="xref">(S4)</a> gives <span class="math inline">\(\Delta E=\phi(v)\int_{\sigma_a}^{\sigma_b}f\,d\sigma\)</span>. When one system passes between the same two surfaces at two speeds, and the integral is not zero, the energies exchanged are in the ratio <span id="eq-5" class="eqn" style="display:block;position:relative"><span class="math display">\[\frac{\Delta E(v)}{\Delta E(v&#39;)}=\frac{\phi(v)}{\phi(v&#39;)} ,\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S5)</span></span> which measures <span class="math inline">\(\phi\)</span> without reference to the system used, as a <a class="wk" href="https://en.wikipedia.org/wiki/Heat_engine" title="A machine that turns part of a flow of heat into work. (Wikipedia: Heat engine)" target="_blank" rel="noopener">heat engine</a> measures the ratio of two temperatures. The energy exchanged between these two surfaces vanishes if and only if <span class="math inline">\(\phi(v)=0\)</span>, which is to be understood as a limit approached from lower speeds. Since <span class="math inline">\(\phi\)</span> is strictly decreasing, this happens at one speed at most, and by the premise it happens at one, which we call <span class="math inline">\(c\)</span>.</p>
+<p>Every system has the same <span class="math inline">\(\phi\)</span>, and so the same <span class="math inline">\(c\)</span>. If observers in uniform relative motion found different values, the value would single out one of them. All inertial observers therefore find the same number <span class="math inline">\(c\)</span> <span class="citation" data-cites="williams1997">(<a href="#ref-williams1997" role="doc-biblioref">Williams 1997</a>)</span>. A further statement is needed before <span class="math inline">\(c\)</span> is an invariant speed: a motion that has speed <span class="math inline">\(c\)</span> for one observer must have it for all. This is a property of the flat <a class="wk" href="https://en.wikipedia.org/wiki/Metric_tensor" title="The rule that gives the distance between neighbouring points. (Wikipedia: Metric tensor)" target="_blank" rel="noopener">metric</a> <a href="#eq:mink" class="xref">(S19)</a>, whose isometries map the cone <span class="math inline">\(ds=0\)</span> onto itself <span class="citation" data-cites="steele2026srem">(<a href="#ref-steele2026srem" role="doc-biblioref">Steele 2026g</a>)</span>. It is not used before section <a href="#sec:L5" class="xref">S3.5</a>, where <span class="math inline">\(c\)</span> enters only as a number with the dimensions of speed. Its identification with the <a class="wk" href="https://en.wikipedia.org/wiki/Speed_of_light" title="The one speed that every observer measures to be the same. (Wikipedia: Speed of light)" target="_blank" rel="noopener">speed of light</a> is made by measurement. That electromagnetic waves travel at this speed is derived separately, from the field equations <span class="citation" data-cites="steele2026srem">(<a href="#ref-steele2026srem" role="doc-biblioref">Steele 2026g</a>)</span>. <b>[<a class="tag" href="code.html#mod-L2" title="Code map for L2">L2</a>]</b></p>
+</section>
+<section id="sec:L3" class="level2"><h2><span class="secno">S3.3</span> The state function and its potentials</h2><div class="down"><span><b>Paper ↑</b> <a href="manuscript.html#sec:intro">§1</a> <a href="manuscript.html#sec:factor">§3.1</a> <a href="manuscript.html#sec:checks">§7</a></span><span><b>Explainer ↗</b> <a href="explainer.html#overview-relation">0 Overview: One relation at the start</a> · <a href="explainer.html#speed-potentials">1 An absolute speed: Potentials and relations, as for a gas</a> · <a href="explainer.html#tests-checks">7 Inputs and tests: What the checks establish</a></span><span><b>Code ↓</b> <a class="tag" href="code.html#mod-L3">L3</a></span></div>
+<p><strong>Inputs.</strong> Sections <a href="#sec:L1" class="xref">S3.1</a> and <a href="#sec:L2a" class="xref">S3.2</a>; the direction of the <a class="wk" href="https://en.wikipedia.org/wiki/Second_law_of_thermodynamics" title="Total entropy does not decrease. (Wikipedia: Second law of thermodynamics)" target="_blank" rel="noopener">second law</a>.</p>
+<p>Since <span class="math inline">\(f\,d\sigma\)</span> is exact, so is <span id="eq:S" class="eqn" style="display:block;position:relative"><span class="math display">\[\label{eq:S}
+dS=\frac{{d\mkern-7mu\mathchar&#39;26\mkern-2mu}E}{\phi}=\frac{dU-F\,dq}{\phi} .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S6)</span></span> <span class="math inline">\(S\)</span> is a <a class="wk" href="https://en.wikipedia.org/wiki/State_function" title="A quantity fixed by the present state, whatever the history. (Wikipedia: State function)" target="_blank" rel="noopener">function of state</a>, the mechanical counterpart of the <a class="wk" href="https://en.wikipedia.org/wiki/Entropy" title="A measure of how many arrangements a state allows; it does not decrease in an isolated system. (Wikipedia: Entropy)" target="_blank" rel="noopener">entropy</a> of a gas. The directed part of the second law gives <span class="math inline">\(\oint{d\mkern-7mu\mathchar&#39;26\mkern-2mu}E/\phi\le0\)</span> for a cycle, with equality when it is reversible, hence <span id="eq-7" class="eqn" style="display:block;position:relative"><span class="math display">\[\int_A^B\frac{{d\mkern-7mu\mathchar&#39;26\mkern-2mu}E}{\phi}\le S(B)-S(A) ,\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S7)</span></span> and <span class="math inline">\(S(B)\ge S(A)\)</span> for an isolated system.</p>
+<p>Here <span class="math inline">\({d\mkern-7mu\mathchar&#39;26\mkern-2mu}E\)</span> on the left is the energy exchanged in the actual process, and <span class="math inline">\(\phi\,dS\)</span> is its value when the process is reversible. The sense of the inequality does not follow from the exactness of <span class="math inline">\(dS\)</span>. From <span class="math inline">\(dU=\phi\,dS+F\,dq\)</span> three further potentials follow by Legendre transformation, <span class="math inline">\(H=U-Fq\)</span>, <span class="math inline">\(K=U-\phi S\)</span> and <span class="math inline">\(G=H-\phi S\)</span>, the counterparts of the enthalpy and of the Helmholtz and Gibbs functions: <span id="eq-8" class="eqn" style="display:block;position:relative"><span class="math display">\[\begin{aligned}
+dH&amp;=\phi\,dS-q\,dF, &amp; dK&amp;=F\,dq-S\phi&#39;\,dv, &amp; dG&amp;=-q\,dF-S\phi&#39;\,dv .
+\end{aligned}\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S8)</span></span> Each is exact, so its mixed second derivatives are equal. This gives four <a class="wk" href="https://en.wikipedia.org/wiki/Maxwell_relations" title="Four equalities between the ways in which pressure, volume, temperature and entropy change together. (Wikipedia: Maxwell relations)" target="_blank" rel="noopener">Maxwell relations</a>, <span id="eq-10" class="eqn" style="display:block;position:relative"><span class="math display">\[\begin{aligned}
+\left(\frac{\partial\phi}{\partial q}\right)_{\!S}&amp;=\left(\frac{\partial F}{\partial S}\right)_{\!q}, &amp;
+\left(\frac{\partial\phi}{\partial F}\right)_{\!S}&amp;=-\left(\frac{\partial q}{\partial S}\right)_{\!F},\\
+\left(\frac{\partial F}{\partial v}\right)_{\!q}&amp;=-\phi&#39;\left(\frac{\partial S}{\partial q}\right)_{\!v}, &amp;
+\left(\frac{\partial q}{\partial v}\right)_{\!F}&amp;=\phi&#39;\left(\frac{\partial S}{\partial F}\right)_{\!v},
+\end{aligned}\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S9–S10)</span></span> wherever the variables named can be used as coordinates. With capacities <span class="math inline">\(C_x=\phi\,(\partial S/\partial v)_x\)</span>, their difference, where <span class="math inline">\(\phi&#39;\neq0\)</span>, is <span id="eq-11" class="eqn" style="display:block;position:relative"><span class="math display">\[C_q-C_F=\frac{\phi}{\phi&#39;}\left(\frac{\partial q}{\partial v}\right)_{\!F}\left(\frac{\partial F}{\partial v}\right)_{\!q} .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S11)</span></span> With temperature in place of <span class="math inline">\(v\)</span> and <span class="math inline">\(\phi(T)=T\)</span>, and with <span class="math inline">\(-P,V\)</span> in place of <span class="math inline">\(F,q\)</span>, these are the relations of ordinary thermodynamics. <b>[<a class="tag" href="code.html#mod-L3" title="Code map for L3">L3</a>]</b></p>
+</section>
+<section id="sec:L4" class="level2"><h2><span class="secno">S3.4</span> Equilibrium and stability</h2><div class="down"><span><b>Paper ↑</b> <a href="manuscript.html#sec:metric">§3.3</a> <a href="manuscript.html#sec:checks">§7</a></span><span><b>Explainer ↗</b> <a href="explainer.html#metric-stability">2 The metric: Stability gives a positive form</a> · <a href="explainer.html#tests-checks">7 Inputs and tests: What the checks establish</a></span><span><b>Code ↓</b> <a class="tag" href="code.html#mod-L3">L3</a> <a class="tag" href="code.html#mod-L4">L4</a></span></div>
+<p><strong>Inputs.</strong> Section <a href="#sec:L3" class="xref">S3.3</a>; the equilibrium is stable to second order.</p>
+<p>A system stays in equilibrium if no small change is allowed by the <a class="wk" href="https://en.wikipedia.org/wiki/Second_law_of_thermodynamics" title="Total entropy does not decrease. (Wikipedia: Second law of thermodynamics)" target="_blank" rel="noopener">second law</a>. An allowed change has <span class="math inline">\({d\mkern-7mu\mathchar&#39;26\mkern-2mu}E\le\phi\,\delta S\)</span>, that is <span class="math inline">\(\delta U-F\,\delta q-\phi\,\delta S\le0\)</span>. The state is therefore in stable equilibrium if, for every small change of <span class="math inline">\(q\)</span> and <span class="math inline">\(S\)</span>, with <span class="math inline">\(F\)</span> and <span class="math inline">\(\phi\)</span> held at the values set by the surroundings, <span id="eq:equil" class="eqn" style="display:block;position:relative"><span class="math display">\[\label{eq:equil}
+\delta U-F\,\delta q-\phi\,\delta S&gt;0 .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S12)</span></span> At fixed <span class="math inline">\(F\)</span> and <span class="math inline">\(\phi\)</span> the left side is the change of <span class="math inline">\(G=U-Fq-\phi S\)</span>, so stable equilibrium is a minimum of the mechanical Gibbs function. Expand <span class="math inline">\(U(q,S)\)</span> to second order. The first-order terms are <span class="math inline">\(U_q\,\delta q+U_S\,\delta S=F\,\delta q+\phi\,\delta S\)</span> and cancel, which leaves <span id="eq:quad" class="eqn" style="display:block;position:relative"><span class="math display">\[\label{eq:quad}
+\tfrac 12\left(U_{qq}\,\delta q^2+2U_{qS}\,\delta q\,\delta S+U_{SS}\,\delta S^2\right)&gt;0 .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S13)</span></span> Multiplying the bracket by <span class="math inline">\(U_{qq}\)</span> and completing the square, <span id="eq-14" class="eqn" style="display:block;position:relative"><span class="math display">\[U_{qq}\left(U_{qq}\,\delta q^2+2U_{qS}\,\delta q\,\delta S+U_{SS}\,\delta S^2\right)=(U_{qq}\,\delta q+U_{qS}\,\delta S)^2+(U_{qq}U_{SS}-U_{qS}^2)\,\delta S^2 .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S14)</span></span> The form is positive for every change if and only if <span class="math inline">\(U_{qq}&gt;0\)</span> and <span class="math inline">\(U_{qq}U_{SS}-U_{qS}^2&gt;0\)</span>, which is <a class="wk" href="https://en.wikipedia.org/wiki/Sylvester%27s_criterion" title="A test for whether a quadratic form is always positive. (Wikipedia: Sylvester’s criterion)" target="_blank" rel="noopener">Sylvester’s criterion</a>. (A minimum can also have zero second-order part, as <span class="math inline">\(x^4\)</span> has; that case is excluded by the input.) In more dimensions the matrix of second derivatives, <span class="math inline">\(h_{ij}\)</span>, must be <a class="wk" href="https://en.wikipedia.org/wiki/Definite_quadratic_form" title="An expression in squares and products that is positive unless every variable is zero. (Wikipedia: Definite quadratic form)" target="_blank" rel="noopener">positive definite</a>. <b>[<a class="tag" href="code.html#mod-L4" title="Code map for L4">L4</a>]</b></p>
+</section>
+<section id="sec:L5" class="level2"><h2><span class="secno">S3.5</span> The metric and its signature</h2><div class="down"><span><b>Paper ↑</b> <a href="manuscript.html#sec:intro">§1</a> <a href="manuscript.html#sec:map">§2</a> <a href="manuscript.html#sec:metric">§3.3</a> <a href="manuscript.html#sec:gauge">§3.5</a> <a href="manuscript.html#sec:checks">§7</a> <a href="manuscript.html#sec:conclusions">§9</a></span><span><b>Explainer ↗</b> <a href="explainer.html#metric-interval">2 The metric: Two identifications give the interval</a> · <a href="explainer.html#metric-signature">2 The metric: The signature is Lorentzian</a> · <a href="explainer.html#tests-checks">7 Inputs and tests: What the checks establish</a> · <a href="explainer.html#overview-chain">0 Overview: The step derived in full</a> · <a href="explainer.html#map-gateway1">5 The map: The first gateway: the laws become geometry</a></span><span><b>Code ↓</b> <a class="tag" href="code.html#mod-L5">L5</a></span></div>
+<p><strong>Inputs.</strong> The kind of form found in section <a href="#sec:L4" class="xref">S3.4</a>; two identifications: each small step of a motion has a form of this kind, and the form is measured by the absolute speed.</p>
+<p>A symmetric <a class="wk" href="https://en.wikipedia.org/wiki/Definite_quadratic_form" title="An expression in squares and products that is positive unless every variable is zero. (Wikipedia: Definite quadratic form)" target="_blank" rel="noopener">positive-definite</a> form on small displacements is the mathematical definition of a distance. It has been used in this way on the states of ordinary thermodynamic systems, by Weinhold with the second derivatives of the energy and by Ruppeiner with those of the <a class="wk" href="https://en.wikipedia.org/wiki/Entropy" title="A measure of how many arrangements a state allows; it does not decrease in an isolated system. (Wikipedia: Entropy)" target="_blank" rel="noopener">entropy</a> <span class="citation" data-cites="weinhold1975 ruppeiner1995">(<a href="#ref-weinhold1975" role="doc-biblioref">Weinhold 1975</a>; <a href="#ref-ruppeiner1995" role="doc-biblioref">Ruppeiner 1995</a>)</span>. The first identification extends it to space-time. Events are labelled by the time <span class="math inline">\(t\)</span> of an inertial observer and three coordinates of space <span class="math inline">\(q^a\)</span>, <span class="math inline">\(a=1,2,3\)</span>. A small step of a motion has displacement <span class="math inline">\(dq^a\)</span>, duration <span class="math inline">\(dt\)</span> and an increment <span class="math inline">\(\theta^0\)</span>, a length in the place that the change of entropy has in <span class="math inline">\(U(q,S)\)</span>. With <span class="math inline">\(\theta^a=dq^a\)</span>, the step has a form <span class="math inline">\(h_{ij}\,\theta^i\theta^j\)</span> that is symmetric and positive definite. All the <span class="math inline">\(\theta^i\)</span> are lengths, <span class="math inline">\(h_{ij}\)</span> has no dimensions, and it depends only on the event. The second identification measures the form by the absolute speed, <span id="eq:arc" class="eqn" style="display:block;position:relative"><span class="math display">\[\label{eq:arc}
+h_{ij}\,\theta^i\theta^j=c^2dt^2 .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S15)</span></span> This determines <span class="math inline">\(\theta^0\)</span> for each step, up to the choice of root, given <span class="math inline">\(dq^a\)</span> and <span class="math inline">\(dt\)</span>.</p>
+<p><strong>Which system is stable?</strong> It is not the body that moves. For a body with <span class="math inline">\(U=U(v)\)</span> and <span class="math inline">\(S\)</span> from equation <a href="#eq:S" class="xref">(S6)</a>, at fixed position, <span id="eq:uss" class="eqn" style="display:block;position:relative"><span class="math display">\[\label{eq:uss}
+U_S=\phi,\qquad U_{SS}=\frac{\phi\,\phi&#39;}{U&#39;(v)} ,\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S16)</span></span> which is negative whenever <span class="math inline">\(\phi\)</span> falls and <span class="math inline">\(U\)</span> rises with speed. With <span class="math inline">\(U=\tfrac 12mv^2\)</span> and <span class="math inline">\(\phi=\sqrt{1-v^2/c^2}\)</span> it is <span class="math inline">\(-1/mc^2\)</span> at every speed. In a gas the corresponding quantity is <span class="math inline">\(T/C_V\)</span>, which is positive because the temperature rises when heat is added. A free body thus does not meet the condition of section <a href="#sec:L4" class="xref">S3.4</a>, and nothing holds it in place either. The form is therefore not computed from the energy of any body. The laws supply the kind of form, and the identification assigns it to space-time, in which bodies then move. It is judged by what follows from it: <a class="wk" href="https://en.wikipedia.org/wiki/Special_relativity" title="Einstein’s theory of space, time and motion without gravity. (Wikipedia: Special relativity)" target="_blank" rel="noopener">special relativity</a> here, and <a class="wk" href="https://en.wikipedia.org/wiki/General_relativity" title="Einstein’s theory: gravity is the curvature of space and time. (Wikipedia: General relativity)" target="_blank" rel="noopener">general relativity</a> when a <a class="wk" href="https://en.wikipedia.org/wiki/Metric_tensor" title="The rule that gives the distance between neighbouring points. (Wikipedia: Metric tensor)" target="_blank" rel="noopener">metric</a> that varies from place to place obeys the field equations of <span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span>.</p>
+<p><strong>Solving for the length.</strong> Write <span class="math inline">\(f=h_{00}\)</span> and <span class="math inline">\(b_a=h_{0a}\)</span>. Completing the square in <span class="math inline">\(\theta^0\)</span>, <span id="eq:schur" class="eqn" style="display:block;position:relative"><span class="math display">\[\label{eq:schur}
+h_{ij}\,\theta^i\theta^j=f\left(\theta^0+\frac{b_a}{f}\,dq^a\right)^{\!2}+s_{ab}\,dq^adq^b,\qquad s_{ab}=h_{ab}-\frac{b_ab_b}{f} .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S17)</span></span> The proper length of the step is <span class="math inline">\(ds=\sqrt f\,\bigl|\theta^0+(b_a/f)\,dq^a\bigr|\)</span>, and equation <a href="#eq:arc" class="xref">(S15)</a> becomes <span id="eq:lor" class="eqn" style="display:block;position:relative"><span class="math display">\[\label{eq:lor}
+ds^2=c^2dt^2-s_{ab}\,dq^adq^b .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S18)</span></span> The right-hand side is a quadratic form in the four differentials <span class="math inline">\(dt\)</span>, <span class="math inline">\(dq^a\)</span>. It is the metric of space-time. There are thus two quantities for each step, and they must be kept apart: the value of the positive form, whose positive root is <span class="math inline">\(c\,|dt|\)</span>, and the proper length <span class="math inline">\(ds\)</span>. At speed <span class="math inline">\(0.6c\)</span> in flat space they are in the ratio 1 to 0.8. The increments <span class="math inline">\(\theta^0\)</span> and <span class="math inline">\(ds\)</span> are not differentials of functions of the event. They are added up along a path, and two paths between the same events can give different sums.</p>
+<p><strong>The <a class="wk" href="https://en.wikipedia.org/wiki/Metric_signature" title="How many plus and minus signs a metric has. (Wikipedia: Metric signature)" target="_blank" rel="noopener">signature</a> is Lorentzian.</strong> The matrix <span class="math inline">\(s_{ab}\)</span> is the <a class="wk" href="https://en.wikipedia.org/wiki/Schur_complement" title="What is left of a quadratic form after one variable has been eliminated. (Wikipedia: Schur complement)" target="_blank" rel="noopener">Schur complement</a> of <span class="math inline">\(f\)</span>. It is positive definite: for any nonzero <span class="math inline">\(dq^a\)</span>, choose <span class="math inline">\(\theta^0=-(b_a/f)\,dq^a\)</span>; the first term of equation <a href="#eq:schur" class="xref">(S17)</a> then vanishes, and <span class="math inline">\(s_{ab}\,dq^adq^b\)</span> equals the value of the positive-definite form <span class="math inline">\(h_{ij}\)</span> at a nonzero vector. The right-hand side of equation <a href="#eq:lor" class="xref">(S18)</a> is thus positive along <span class="math inline">\(dt\)</span> and negative along every direction of space. By Sylvester’s <a class="wk" href="https://en.wikipedia.org/wiki/Inertia" title="A body left alone keeps moving uniformly in a straight line. (Wikipedia: Inertia)" target="_blank" rel="noopener">law of inertia</a> the numbers of positive and negative signs are the same in every basis, here one and three. A Euclidean signature cannot arise, because it would require a direction of space in which the form is negative. The argument holds for any number <span class="math inline">\(n\)</span> of spatial dimensions and gives the signature <span class="math inline">\((1,n)\)</span>.</p>
+<p><strong>The flat limit.</strong> With <span class="math inline">\(b_a=0\)</span>, <span class="math inline">\(f=1\)</span> and <span class="math inline">\(h_{ab}=\delta_{ab}\)</span>, <span id="eq:mink" class="eqn" style="display:block;position:relative"><span class="math display">\[\label{eq:mink}
+ds^2=c^2dt^2-dx^2-dy^2-dz^2 ,\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S19)</span></span> which is <a class="wk" href="https://en.wikipedia.org/wiki/Minkowski_space" title="The flat space-time of special relativity. (Wikipedia: Minkowski space)" target="_blank" rel="noopener">Minkowski’s interval</a>, with <span class="math inline">\(ds=c\,d\tau\)</span> and <span class="math inline">\(\tau\)</span> the time shown by a clock that makes the step.</p>
+<p><strong>Why the energy and not another potential.</strong> The second derivatives of <span class="math inline">\(G\)</span> with respect to <span class="math inline">\(F\)</span> and <span class="math inline">\(\phi\)</span> would give a different matrix, with the opposite sign, since a Legendre transformation exchanges convex for concave. The choice is fixed by the first identification. The increments of a step are displacements and a length in the place of the change of entropy, which correspond to the variables of <span class="math inline">\(U\)</span>. <b>[<a class="tag" href="code.html#mod-L5" title="Code map for L5">L5</a>]</b></p>
+</section>
+<section id="sec:time" class="level2"><h2><span class="secno">S3.6</span> Proper time, its direction, and inertia</h2><div class="down"><span><b>Paper ↑</b> <a href="manuscript.html#sec:entropy">§3.4</a></span><span><b>Explainer ↗</b> <a href="explainer.html#time-path">3 Time and inertia: A length that adds up along a path</a></span><span><b>Code ↓</b> <a class="tag" href="code.html#mod-L2">L2</a></span></div>
+<p><strong>Inputs.</strong> Section <a href="#sec:L5" class="xref">S3.5</a>; one identification, that the proper length is the <a class="wk" href="https://en.wikipedia.org/wiki/Entropy" title="A measure of how many arrangements a state allows; it does not decrease in an isolated system. (Wikipedia: Entropy)" target="_blank" rel="noopener">entropy</a> of the mechanical sector and that clocks advance in the direction of the <a class="wk" href="https://en.wikipedia.org/wiki/Second_law_of_thermodynamics" title="Total entropy does not decrease. (Wikipedia: Second law of thermodynamics)" target="_blank" rel="noopener">second law</a>; one premise, that the entropy of an isolated system is the maximum over paths.</p>
+<p>In the flat limit <span class="math inline">\(ds=c\,d\tau\)</span> with <span class="math inline">\(|d\tau|=|dt|\sqrt{1-v^2/c^2}\)</span>. The <a class="wk" href="https://en.wikipedia.org/wiki/Metric_tensor" title="The rule that gives the distance between neighbouring points. (Wikipedia: Metric tensor)" target="_blank" rel="noopener">metric</a> is quadratic in the step. A step and its reverse have the same length, so the metric does not say which way a clock runs, and the inequality for <span class="math inline">\(S\)</span> does not say it either, because a clock at rest has <span class="math inline">\(\Delta S=0\)</span>. The direction is part of the identification: one <a class="wk" href="https://en.wikipedia.org/wiki/Arrow_of_time" title="The difference between past and future. (Wikipedia: Arrow of time)" target="_blank" rel="noopener">direction of time</a>, the same for all clocks, is taken to be that in which the second law lets entropy grow, and it is called the future. With <span class="math inline">\(dt&gt;0\)</span> towards the future, <span class="math inline">\(d\tau=dt\sqrt{1-v^2/c^2}\ge0\)</span> on every step. The arrow of thermodynamics and that of <a class="wk" href="https://en.wikipedia.org/wiki/Proper_time" title="The time shown by a clock carried along a path. (Wikipedia: Proper time)" target="_blank" rel="noopener">proper time</a> are identified as one arrow.</p>
+<p><strong><a class="wk" href="https://en.wikipedia.org/wiki/Inertia" title="A body left alone keeps moving uniformly in a straight line. (Wikipedia: Inertia)" target="_blank" rel="noopener">Inertia</a>.</strong> The report takes the entropy change of an isolated system between two states to be the maximum over the paths that join them <span class="citation" data-cites="williams1980">(<a href="#ref-williams1980" role="doc-biblioref">Williams 1980, 22–23</a>)</span>. This is a premise about proper length, which depends on the path. The paths compared run towards the future between two events, <span class="math inline">\(t_B&gt;t_A\)</span>, that a body moving slower than <span class="math inline">\(c\)</span> can join. The premise does not follow from the existence of the <a class="wk" href="https://en.wikipedia.org/wiki/State_function" title="A quantity fixed by the present state, whatever the history. (Wikipedia: State function)" target="_blank" rel="noopener">state function</a> <span class="math inline">\(S\)</span>, whose change is the same for every path. For motion from <span class="math inline">\(\bar x_A\)</span> at <span class="math inline">\(t_A\)</span> to <span class="math inline">\(\bar x_B\)</span> at <span class="math inline">\(t_B\)</span> this is the maximum of <span class="math inline">\(\int\sqrt{1-\bar v^2/c^2}\,dt\)</span>. The integrand is a strictly concave function of <span class="math inline">\(\bar v\)</span>. By <a class="wk" href="https://en.wikipedia.org/wiki/Jensen%27s_inequality" title="For a curve that bends downwards, the average of the values is at most the value at the average. (Wikipedia: Jensen’s inequality)" target="_blank" rel="noopener">Jensen’s inequality</a> its average over the path is at most its value at the average velocity, <span id="eq-20" class="eqn" style="display:block;position:relative"><span class="math display">\[\frac{1}{t_B-t_A}\int_{t_A}^{t_B}\!\sqrt{1-\frac{\bar v^2}{c^2}}\,dt\;\le\;\sqrt{1-\frac{\bar v_{\rm av}^2}{c^2}},\qquad \bar v_{\rm av}=\frac{\bar x_B-\bar x_A}{t_B-t_A} ,\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S20)</span></span> with equality only if <span class="math inline">\(\bar v\)</span> is constant. An isolated body therefore moves uniformly in a straight line. The direction of time is that of the second law, by identification, and the premise of a maximum gives the law of inertia.</p>
+<p><strong>Example.</strong> A clock that stays at rest for 10 years records 10 years. One that travels out and back at <span class="math inline">\(0.6c\)</span> records <span class="math inline">\(10\sqrt{1-0.36}=8\)</span> years. Both run forwards, so both satisfy <span class="math inline">\(d\tau\ge0\)</span>; only the first is isolated throughout, and it has the greater proper time. At the reunion both clocks are at the same event, which shows why proper time cannot be one of its coordinates.</p>
+</section>
+<section id="sec:L2b" class="level2"><h2><span class="secno">S3.7</span> The form of the integrating factor</h2><div class="down"><span><b>Paper ↑</b> <a href="manuscript.html#sec:intro">§1</a> <a href="manuscript.html#sec:speed">§3.2</a> <a href="manuscript.html#sec:entropy">§3.4</a> <a href="manuscript.html#sec:conclusions">§9</a></span><span><b>Explainer ↗</b> <a href="explainer.html#time-factor">3 Time and inertia: The factor is the rate of a moving clock</a> · <a href="explainer.html#overview-chain">0 Overview: The step derived in full</a> · <a href="explainer.html#speed-absolute">1 An absolute speed: One absolute speed</a></span><span><b>Code ↓</b> <a class="tag" href="code.html#mod-L2">L2</a></span></div>
+<p><strong>Inputs.</strong> Section <a href="#sec:L5" class="xref">S3.5</a>; one premise, that <span class="math inline">\(U=\tfrac 12mv^2\)</span> and that the coefficient of <span class="math inline">\(dv\)</span> in <span class="math inline">\(dS\)</span> is the momentum of the <a class="wk" href="https://en.wikipedia.org/wiki/Metric_tensor" title="The rule that gives the distance between neighbouring points. (Wikipedia: Metric tensor)" target="_blank" rel="noopener">metric</a>.</p>
+<p>The first two laws fix that <span class="math inline">\(\phi\)</span> is universal, and the metric fixes its form. The calculation uses the flat metric <a href="#eq:mink" class="xref">(S19)</a>, or a local frame in which <span class="math inline">\(v\)</span> is the physical speed. Let <span class="math inline">\(U=\tfrac 12mv^2\)</span>. The coefficient of <span class="math inline">\(dv\)</span> in equation <a href="#eq:S" class="xref">(S6)</a> is <span class="math inline">\((1/\phi)\,dU/dv=mv/\phi\)</span>. If this is the momentum of the metric, <span class="math inline">\(m\,dx/d\tau\)</span>, then <span id="eq:phi" class="eqn" style="display:block;position:relative"><span class="math display">\[\label{eq:phi}
+\phi=\frac{d\tau}{dt}=\sqrt{1-\frac{v^2}{c^2}} .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S21)</span></span> It falls strictly with speed and vanishes at <span class="math inline">\(c\)</span>, as the premise of section <a href="#sec:L2a" class="xref">S3.2</a> requires. The kinetic part of the <a class="wk" href="https://en.wikipedia.org/wiki/State_function" title="A quantity fixed by the present state, whatever the history. (Wikipedia: State function)" target="_blank" rel="noopener">state function</a> follows by integration, <span id="eq-22" class="eqn" style="display:block;position:relative"><span class="math display">\[S_{\rm kin}=\int\frac{mv\,dv}{\sqrt{1-v^2/c^2}}=mc^2\left(1-\frac{d\tau}{dt}\right) ,\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S22)</span></span> which is, up to a constant, the Lagrangian of a free particle <span class="citation" data-cites="steele2026srem">(<a href="#ref-steele2026srem" role="doc-biblioref">Steele 2026g</a>)</span>. The clock and the momentum of the metric are inputs to this step. It fixes <span class="math inline">\(\phi\)</span> and does not establish either of them.</p>
+<p><strong>The force.</strong> Exactness of <span class="math inline">\(dS=(dU-F\,dx)/\phi\)</span> with <span class="math inline">\(U=U(v)\)</span> requires <span class="math inline">\(F=\phi(v)\hat F(x)\)</span>. Exactness does not say how the body moves. The equation of motion comes from <a class="wk" href="https://en.wikipedia.org/wiki/Hamilton%27s_principle" title="A system moves so that its action is stationary. (Wikipedia: Hamilton’s principle)" target="_blank" rel="noopener">Hamilton’s principle</a>, which is an input of <span class="citation" data-cites="steele2026srem">(<a href="#ref-steele2026srem" role="doc-biblioref">Steele 2026g</a>)</span> and of mechanics generally. With <span class="math inline">\(\hat F=-dV/dx\)</span> and the Lagrangian <span class="math inline">\(S_{\rm kin}-V\)</span> it is <span class="math inline">\(dp/dt=\hat F\)</span>, and <span class="math inline">\(\hat F\,dx\)</span> is the work that changes the relativistic energy <span class="math inline">\(mc^2/\phi\)</span>. The state function is <span class="math inline">\(S_{\rm kin}+V\)</span>, with the other sign of <span class="math inline">\(V\)</span>, and is not the Lagrangian. The two kinds of work, <span class="math inline">\(F\,dx\)</span> and <span class="math inline">\(\hat F\,dx\)</span>, differ by the factor <span class="math inline">\(\phi\)</span> and agree when <span class="math inline">\(v\ll c\)</span>. The <a class="wk" href="https://en.wikipedia.org/wiki/First_law_of_thermodynamics" title="Energy is conserved when heat and work are both counted. (Wikipedia: First law of thermodynamics)" target="_blank" rel="noopener">first law</a> of mechanics is thus an energy balance of its own beside the conservation of relativistic energy. For heat in a moving body the series uses the second kind, with the rate of change of the whole momentum <span class="citation" data-cites="steele2026cp">(<a href="#ref-steele2026cp" role="doc-biblioref">Steele 2026c</a>)</span>.</p>
+<p><strong>Williams’ own derivation.</strong> The book <span class="citation" data-cites="williams2011">(<a href="#ref-williams2011" role="doc-biblioref">Williams 2011</a>, Eqs. (5.110)–(5.120))</span> obtains the same <span class="math inline">\(\phi\)</span> with a different force law. There, a force that depends on position equals the rate of change of momentum in <a class="wk" href="https://en.wikipedia.org/wiki/Proper_time" title="The time shown by a clock carried along a path. (Wikipedia: Proper time)" target="_blank" rel="noopener">proper time</a>, <span class="math inline">\(dp/d\tau=\hat F(x)\)</span>, so in coordinate time <span id="eq-23" class="eqn" style="display:block;position:relative"><span class="math display">\[\frac{d}{dt}\frac{mv}{\sqrt{1-v^2/c^2}}=\sqrt{1-\frac{v^2}{c^2}}\;\hat F(x) ,\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S23)</span></span> and this whole expression is the <span class="math inline">\(F\)</span> of the first law. Exactness of <span class="math inline">\(dS\)</span> with <span class="math inline">\(U=U(v)\)</span> then requires <span id="eq-24" class="eqn" style="display:block;position:relative"><span class="math display">\[\frac{\partial}{\partial v}\left(\frac{\sqrt{1-v^2/c^2}}{\phi(v)}\right)\hat F(x)=0 ,\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S24)</span></span> which for a nonzero force and <span class="math inline">\(\phi(0)=1\)</span> gives equation <a href="#eq:phi" class="xref">(S21)</a> again. The condition <span class="math inline">\(U=U(v)\)</span> is needed: if <span class="math inline">\(U\)</span> may also depend on <span class="math inline">\(x\)</span>, other forms of <span class="math inline">\(\phi\)</span> satisfy exactness, and the code exhibits one. The two derivations rest on different definitions of the force and are not to be combined. <b>[<a class="tag" href="code.html#mod-L2" title="Code map for L2">L2</a>]</b></p>
+<p><strong>Two functions.</strong> <span class="math inline">\(S_{\rm kin}\)</span> and the proper length are different functions. The first depends only on the speed at one moment, and is zero at rest; the second accumulates along the whole path. They are related through <span class="math inline">\(d\tau/dt\)</span>. A clock at rest that exchanges nothing shows the difference: its <span class="math inline">\(S\)</span> does not change, and its proper length grows by <span class="math inline">\(c\,dt\)</span>. The original treatment calls both <a class="wk" href="https://en.wikipedia.org/wiki/Entropy" title="A measure of how many arrangements a state allows; it does not decrease in an isolated system. (Wikipedia: Entropy)" target="_blank" rel="noopener">entropy</a>. In the mechanical sector the series keeps that word for the proper length <span class="citation" data-cites="steele2026srem">(<a href="#ref-steele2026srem" role="doc-biblioref">Steele 2026g</a>)</span>.</p>
+</section>
+<section id="sec:L6a" class="level2"><h2><span class="secno">S3.8</span> The connection</h2>
+<p><strong>Inputs.</strong> Section <a href="#sec:L5" class="xref">S3.5</a>, with a <a class="wk" href="https://en.wikipedia.org/wiki/Metric_tensor" title="The rule that gives the distance between neighbouring points. (Wikipedia: Metric tensor)" target="_blank" rel="noopener">metric</a> <span class="math inline">\(g_{ij}\)</span> that may vary from place to place; the connection is symmetric and preserves lengths.</p>
+<p>Differentiating the scalar product of two vectors carried in parallel gives <span class="math inline">\(\partial_sg_{ij}=\Gamma_{jis}+\Gamma_{ijs}\)</span>. Adding the two cyclic permutations and using the symmetry <span class="math inline">\(\Gamma_{sij}=\Gamma_{sji}\)</span>, <span id="eq-25" class="eqn" style="display:block;position:relative"><span class="math display">\[\Gamma_{sij}=\tfrac 12\left(\partial_jg_{si}+\partial_ig_{sj}-\partial_sg_{ij}\right) ,\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S25)</span></span> the <a class="wk" href="https://en.wikipedia.org/wiki/Levi-Civita_connection" title="The rule for comparing vectors at neighbouring points that is fixed by the metric. (Wikipedia: Levi-Civita connection)" target="_blank" rel="noopener">Levi-Civita</a> connection. That the connection is symmetric, without torsion, is an input. The geometry is then Riemann’s. <b>[<a class="tag" href="code.html#mod-L6" title="Code map for L6">L6</a>]</b></p>
+</section>
+<section id="sec:L6b" class="level2"><h2><span class="secno">S3.9</span> The gauge vector</h2><div class="down"><span><b>Paper ↑</b> <a href="manuscript.html#sec:gauge">§3.5</a> <a href="manuscript.html#sec:sm">§4.7</a></span><span><b>Explainer ↗</b> <a href="explainer.html#gauge-gravity">4 Gauge field: Gravity: lengths are unchanged round a loop</a> · <a href="explainer.html#gauge-weyl">4 Gauge field: A variable unit gives a gauge vector</a> · <a href="explainer.html#gauge-phase">4 Gauge field: Electromagnetism: a phase and not a length</a> · <a href="explainer.html#gauge-charge">4 Gauge field: The charge of particles is a separate premise</a></span><span><b>Code ↓</b> <a class="tag" href="code.html#mod-L6">L6</a></span></div>
+<p><strong>Inputs.</strong> Section <a href="#sec:L6a" class="xref">S3.8</a>; one identification, that the coupling of the electromagnetic sector is imaginary.</p>
+<p>The unit of length can vary from place to place. Replace <span class="math inline">\(g_{ij}\)</span> by <span class="math inline">\(f\,g_{ij}\)</span>, with <span class="math inline">\(f\)</span> a positive function. The product rule gives <span id="eq-26" class="eqn" style="display:block;position:relative"><span class="math display">\[\Gamma^k_{ij}[fg]=\Gamma^k_{ij}[g]+\delta^k_i\phi_j+\delta^k_j\phi_i-g_{ij}\,g^{ks}\phi_s,\qquad \phi_k=\tfrac 12\,\partial_k\ln f ,\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S26)</span></span> which is the form of Weyl’s connection, with <a class="wk" href="https://en.wikipedia.org/wiki/Gauge_theory" title="A theory that is unchanged when a unit or a phase is chosen differently at each point. (Wikipedia: Gauge theory)" target="_blank" rel="noopener">gauge vector</a> <span class="math inline">\(\phi_k\)</span> <span class="citation" data-cites="weyl1922">(<a href="#ref-weyl1922" role="doc-biblioref">Weyl 1922</a>)</span>. A vector carried in parallel with this connection keeps its length as measured by <span class="math inline">\(fg_{ij}\)</span>. Its length <span class="math inline">\(\ell\)</span> as measured by <span class="math inline">\(g_{ij}\)</span> then changes by <span class="math inline">\(d\ell=-\ell\,\phi_kdx^k\)</span>. In Weyl’s geometry <span class="math inline">\(\phi_k\)</span> need not be a gradient. Under a change of unit it changes by one, and the field strength <span class="math inline">\(F_{ij}=\partial_i\phi_j-\partial_j\phi_i\)</span> does not change.</p>
+<p>Einstein’s objection to Weyl’s theory was that if <span class="math inline">\(\oint\phi_kdx^k\neq0\)</span>, the rate of an atomic clock depends on its history. It does not arise in either sector of DT.</p>
+<p><strong>Gravity.</strong> Here <span class="math inline">\(\phi_k\)</span> is the gradient above, so <span class="math inline">\(F_{ij}=0\)</span> and <span class="math inline">\(\oint\phi_kdx^k=0\)</span> on every closed path. A length carried <a class="wk" href="https://en.wikipedia.org/wiki/Holonomy" title="The change left over after something is carried round a closed path. (Wikipedia: Holonomy)" target="_blank" rel="noopener">round a loop</a> returns unchanged.</p>
+<p><strong>Electromagnetism.</strong> Here a second vector is introduced, the potential <span class="math inline">\(A_k\)</span>, which is real and is not a gradient. Its field strength <span class="math inline">\(\partial_iA_j-\partial_jA_i\)</span> is the electromagnetic field. The coupling to matter is identified as imaginary, <span class="math inline">\(\phi_k=i\alpha_k\)</span> with <span class="math inline">\(\alpha_k\)</span> proportional to the charge times <span class="math inline">\(A_k\)</span>, as London proposed <span class="citation" data-cites="london1927">(<a href="#ref-london1927" role="doc-biblioref">London 1927</a>)</span>. The factor <span class="math inline">\(\exp\oint\phi_kdx^k\)</span> then has modulus one. It multiplies the matter field by a phase and leaves lengths alone.</p>
+<p><strong>The quantum condition.</strong> The report adds the condition <span class="math inline">\(\oint\phi_kdx^k=2\pi iN\)</span> with <span class="math inline">\(N\)</span> an integer. It is a postulate of its own. A wave that returns to itself does not imply it: on a ring with a constant potential, <span class="math inline">\(\exp(in\theta)\)</span> is a stationary state for every value of the potential. It is also not imposed on every small loop, where it would allow no field at all. By itself it does not fix charges either, because a loop measures the product of charge and flux. What <span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span> uses for charge is a separate premise: the symmetry of electromagnetism is a compact <span class="math inline">\(U(1)\)</span>, with the magnitude of the electron’s charge as the unit for states that can be isolated, and quarks confined. Every free particle then has an integer charge.</p>
+<p>The two vectors have to be kept apart. The real one belongs to the connection. The imaginary one acts on matter, and the energy of the field enters through a separate term quadratic in the field strength of the real potential <span class="math inline">\(A_k\)</span>, as in Maxwell’s theory; it is not placed inside the curvature. <b>[<a class="tag" href="code.html#mod-L6" title="Code map for L6">L6</a>]</b></p>
+</section>
+<section id="sec:inputs" class="level2"><h2><span class="secno">S3.10</span> What the chain uses</h2>
+<p>Table <a href="#tab:chain" class="xref">S1</a> collects the inputs. Besides the three laws there are four premises, one each for the universal factor, for its zero, for the maximum over paths and for the form of <span class="math inline">\(\phi\)</span>; four identifications, of the positive form, of its measure, of proper length and its direction with <a class="wk" href="https://en.wikipedia.org/wiki/Entropy" title="A measure of how many arrangements a state allows; it does not decrease in an isolated system. (Wikipedia: Entropy)" target="_blank" rel="noopener">entropy</a> and its growth, and of the electromagnetic phase; the principle of relativity; and one measured constant. <a class="wk" href="https://en.wikipedia.org/wiki/Hamilton%27s_principle" title="A system moves so that its action is stationary. (Wikipedia: Hamilton’s principle)" target="_blank" rel="noopener">Hamilton’s principle</a> and the quantum condition enter with the sectors that use them.</p>
+<div id="tab:chain">
+<table>
+<caption><b>Table S1.</b> The steps of section <a href="#sec:chain" class="xref">S3</a>, with what each one needs in addition to the steps before it.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">result</th>
+<th style="text-align: left;">needs, besides earlier steps</th>
+<th style="text-align: left;">tag</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">Universal factor <span class="math inline">\(\phi(v)\)</span></td>
+<td style="text-align: left;">Laws 1 and 2. Premise: the ratio of the <a class="wk" href="https://en.wikipedia.org/wiki/Integrating_factor" title="A factor that turns a path-dependent quantity into the change of a function. (Wikipedia: Integrating factor)" target="_blank" rel="noopener">integrating factors</a> of two systems is independent of their common speed. It follows from Law 2 for the composite</td>
+<td style="text-align: left;"> <b>[<a class="tag" href="code.html#mod-L1" title="Code map for L1">L1</a>]</b></td>
+</tr>
+<tr>
+<td style="text-align: left;">Absolute speed</td>
+<td style="text-align: left;">Premise: <span class="math inline">\(\phi\)</span> falls strictly to zero at a finite speed. Principle of relativity. Measured: its value, <span class="math inline">\(c\)</span></td>
+<td style="text-align: left;"> <b>[<a class="tag" href="code.html#mod-L2" title="Code map for L2">L2</a>]</b></td>
+</tr>
+<tr>
+<td style="text-align: left;">State function, potentials, <a class="wk" href="https://en.wikipedia.org/wiki/Maxwell_relations" title="Four equalities between the ways in which pressure, volume, temperature and entropy change together. (Wikipedia: Maxwell relations)" target="_blank" rel="noopener">Maxwell relations</a></td>
+<td style="text-align: left;">The direction of Law 2, for the inequality</td>
+<td style="text-align: left;"> <b>[<a class="tag" href="code.html#mod-L3" title="Code map for L3">L3</a>]</b></td>
+</tr>
+<tr>
+<td style="text-align: left;">Stability form</td>
+<td style="text-align: left;">Context: the equilibrium is stable to second order</td>
+<td style="text-align: left;"> <b>[<a class="tag" href="code.html#mod-L4" title="Code map for L4">L4</a>]</b></td>
+</tr>
+<tr>
+<td style="text-align: left;">Lorentzian <a class="wk" href="https://en.wikipedia.org/wiki/Metric_tensor" title="The rule that gives the distance between neighbouring points. (Wikipedia: Metric tensor)" target="_blank" rel="noopener">metric</a></td>
+<td style="text-align: left;">Identifications: each step of a motion has a form of the stable kind; it is measured by <span class="math inline">\(c\)</span></td>
+<td style="text-align: left;"> <b>[<a class="tag" href="code.html#mod-L5" title="Code map for L5">L5</a>]</b></td>
+</tr>
+<tr>
+<td style="text-align: left;">Direction of time</td>
+<td style="text-align: left;">Identification: proper length is the entropy of mechanics, and clocks advance in the direction of Law 2</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;">Uniform motion of a free body</td>
+<td style="text-align: left;">Premise: the entropy change of an isolated system is the maximum over paths</td>
+<td style="text-align: left;"></td>
+</tr>
+<tr>
+<td style="text-align: left;"><span class="math inline">\(\phi=\sqrt{1-v^2/c^2}\)</span></td>
+<td style="text-align: left;">Premise: <span class="math inline">\(U=\tfrac 12mv^2\)</span>, with <span class="math inline">\((1/\phi)\,dU/dv\)</span> the momentum of the metric</td>
+<td style="text-align: left;"> <b>[<a class="tag" href="code.html#mod-L2" title="Code map for L2">L2</a>]</b></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a class="wk" href="https://en.wikipedia.org/wiki/Levi-Civita_connection" title="The rule for comparing vectors at neighbouring points that is fixed by the metric. (Wikipedia: Levi-Civita connection)" target="_blank" rel="noopener">Levi-Civita</a> connection</td>
+<td style="text-align: left;">Context: lengths are preserved, and there is no torsion</td>
+<td style="text-align: left;"> <b>[<a class="tag" href="code.html#mod-L6" title="Code map for L6">L6</a>]</b></td>
+</tr>
+<tr>
+<td style="text-align: left;">Weyl <a class="wk" href="https://en.wikipedia.org/wiki/Gauge_theory" title="A theory that is unchanged when a unit or a phase is chosen differently at each point. (Wikipedia: Gauge theory)" target="_blank" rel="noopener">gauge vector</a></td>
+<td style="text-align: left;">nothing</td>
+<td style="text-align: left;"> <b>[<a class="tag" href="code.html#mod-L6" title="Code map for L6">L6</a>]</b></td>
+</tr>
+<tr>
+<td style="text-align: left;">Electromagnetic phase</td>
+<td style="text-align: left;">Identification: a second vector, with imaginary coupling</td>
+<td style="text-align: left;"> <b>[<a class="tag" href="code.html#mod-L6" title="Code map for L6">L6</a>]</b></td>
+</tr>
+</tbody>
+</table>
+</div>
+</section>
+</section>
+<section id="sec:link" class="level1"><h1><span class="secno">S4</span> From Williams’ equations to the series</h1>
+<p>Where is each part of the original treatment used? Table <a href="#tab:link" class="xref">S2</a> follows its order. The report numbers its equations consecutively; the book numbers them by chapter. Page numbers are the printed ones. “cf.” marks the nearest numbered equation where the result is stated in the text. Equations marked <span class="math inline">\(\dagger\)</span> are corrected in section <a href="#sec:errata" class="xref">S5</a>.</p>
+<div id="tab:link">
+<table>
+<caption><b>Table S2.</b> Principal equations of the original treatment and their place in the series.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">equation</th>
+<th style="text-align: left;">report</th>
+<th style="text-align: left;">book</th>
+<th style="text-align: left;">used in</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td colspan="4" style="text-align: left;"><em>Foundations</em></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a class="wk" href="https://en.wikipedia.org/wiki/First_law_of_thermodynamics" title="Energy is conserved when heat and work are both counted. (Wikipedia: First law of thermodynamics)" target="_blank" rel="noopener">First law</a>, <span class="math inline">\({d\mkern-7mu\mathchar&#39;26\mkern-2mu}E=dU-F_i\,dq^i\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">5.2, 5.3</td>
+<td style="text-align: left;">all papers</td>
+</tr>
+<tr>
+<td style="text-align: left;"><a class="wk" href="https://en.wikipedia.org/wiki/Integrating_factor" title="A factor that turns a path-dependent quantity into the change of a function. (Wikipedia: Integrating factor)" target="_blank" rel="noopener">Integrating factor</a>, <span class="math inline">\({d\mkern-7mu\mathchar&#39;26\mkern-2mu}E=\phi f\,d\sigma\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">5.14, 5.15</td>
+<td style="text-align: left;">section <a href="#sec:L1" class="xref">S3.1</a>; <span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Energy ratio and absolute speed</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">5.16, 5.19</td>
+<td style="text-align: left;">section <a href="#sec:L2a" class="xref">S3.2</a>; <span class="citation" data-cites="steele2026grsm steele2026srem">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>, <a href="#ref-steele2026srem" role="doc-biblioref">2026g</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">State function, <span class="math inline">\(dS={d\mkern-7mu\mathchar&#39;26\mkern-2mu}E/\phi\)</span></td>
+<td style="text-align: left;">45</td>
+<td style="text-align: left;">5.21, 5.22</td>
+<td style="text-align: left;">section <a href="#sec:L3" class="xref">S3.3</a>; <span class="citation" data-cites="steele2026srem">(<a href="#ref-steele2026srem" role="doc-biblioref">Steele 2026g</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Potentials and <a class="wk" href="https://en.wikipedia.org/wiki/Maxwell_relations" title="Four equalities between the ways in which pressure, volume, temperature and entropy change together. (Wikipedia: Maxwell relations)" target="_blank" rel="noopener">Maxwell relations</a></td>
+<td style="text-align: left;">7–11<span class="math inline">\(\dagger\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">section <a href="#sec:L3" class="xref">S3.3</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Equilibrium and stability</td>
+<td style="text-align: left;">12–15<span class="math inline">\(\dagger\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">section <a href="#sec:L4" class="xref">S3.4</a>; a stability form, of the <a class="wk" href="https://en.wikipedia.org/wiki/Entropy" title="A measure of how many arrangements a state allows; it does not decrease in an isolated system. (Wikipedia: Entropy)" target="_blank" rel="noopener">entropy</a>, also gives the geometry of quantum states <span class="citation" data-cites="steele2026bplus">(<a href="#ref-steele2026bplus" role="doc-biblioref">Steele 2026a</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Metric and Lorentzian form</td>
+<td style="text-align: left;">17–19<span class="math inline">\(\dagger\)</span></td>
+<td style="text-align: left;">5.43–5.48</td>
+<td style="text-align: left;">section <a href="#sec:L5" class="xref">S3.5</a>; all sectors of space-time</td>
+</tr>
+<tr>
+<td style="text-align: left;">Form of <span class="math inline">\(\phi\)</span></td>
+<td style="text-align: left;">p. 59</td>
+<td style="text-align: left;">5.110–5.120</td>
+<td style="text-align: left;">section <a href="#sec:L2b" class="xref">S3.7</a>; <span class="citation" data-cites="steele2026srem">(<a href="#ref-steele2026srem" role="doc-biblioref">Steele 2026g</a>)</span>; as a rule for temperature, <span class="citation" data-cites="steele2026cp">(<a href="#ref-steele2026cp" role="doc-biblioref">Steele 2026c</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;"><a class="wk" href="https://en.wikipedia.org/wiki/Levi-Civita_connection" title="The rule for comparing vectors at neighbouring points that is fixed by the metric. (Wikipedia: Levi-Civita connection)" target="_blank" rel="noopener">Levi-Civita</a> and Weyl connections</td>
+<td style="text-align: left;">24–33</td>
+<td style="text-align: left;">5.51–5.96</td>
+<td style="text-align: left;">sections <a href="#sec:L6a" class="xref">S3.8</a>, <a href="#sec:L6b" class="xref">S3.9</a>; <span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: left;"><em>Mechanics and electromagnetism</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">Relativistic mechanics</td>
+<td style="text-align: left;">42–53</td>
+<td style="text-align: left;">5.110–5.123</td>
+<td style="text-align: left;"><span class="citation" data-cites="steele2026srem">(<a href="#ref-steele2026srem" role="doc-biblioref">Steele 2026g</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Seven field equations</td>
+<td style="text-align: left;">68, 70<span class="math inline">\(\dagger\)</span></td>
+<td style="text-align: left;">7.10, 11.8</td>
+<td style="text-align: left;"><span class="citation" data-cites="steele2026srem">(<a href="#ref-steele2026srem" role="doc-biblioref">Steele 2026g</a>)</span>, reduced there to <a class="wk" href="https://en.wikipedia.org/wiki/Maxwell%27s_equations" title="The laws of electricity and magnetism. (Wikipedia: Maxwell’s equations)" target="_blank" rel="noopener">Maxwell’s four</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Charge continuity in five dimensions</td>
+<td style="text-align: left;">71, 72</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><span class="citation" data-cites="steele2026srem">(<a href="#ref-steele2026srem" role="doc-biblioref">Steele 2026g</a>)</span>; exact conservation of charge <span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Energy–momentum tensor</td>
+<td style="text-align: left;">p. 93</td>
+<td style="text-align: left;">11.9</td>
+<td style="text-align: left;"><span class="citation" data-cites="steele2026srem steele2026grsm">(<a href="#ref-steele2026srem" role="doc-biblioref">Steele 2026g</a>, <a href="#ref-steele2026grsm" role="doc-biblioref">2026f</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Quantum condition, <span class="math inline">\(\oint\phi_kdx^k=2\pi iN\)</span></td>
+<td style="text-align: left;">55–57</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span>, with a separate premise for charge</td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: left;"><em>Five dimensions and gravity</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mass coordinate, <span class="math inline">\(\gamma/a_0\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">cf. 6.3</td>
+<td style="text-align: left;"><span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span>, redefined as mass per unit reference volume</td>
+</tr>
+<tr>
+<td style="text-align: left;">Five-dimensional <a class="wk" href="https://en.wikipedia.org/wiki/Metric_tensor" title="The rule that gives the distance between neighbouring points. (Wikipedia: Metric tensor)" target="_blank" rel="noopener">metric</a></td>
+<td style="text-align: left;">58, 60</td>
+<td style="text-align: left;">cf. 6.4</td>
+<td style="text-align: left;"><span class="citation" data-cites="steele2026grsm steele2026conf">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>, <a href="#ref-steele2026conf" role="doc-biblioref">2026d</a>)</span>; the second takes the axis to be curved</td>
+</tr>
+<tr>
+<td style="text-align: left;">Five-force density</td>
+<td style="text-align: left;">62, 63, p. 81<span class="math inline">\(\dagger\)</span></td>
+<td style="text-align: left;">6.5, 6.6</td>
+<td style="text-align: left;"><span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Action of Weyl’s form</td>
+<td style="text-align: left;">39, 67</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span>, gravity, in the form linear in the curvature; <span class="citation" data-cites="steele2026srem">(<a href="#ref-steele2026srem" role="doc-biblioref">Steele 2026g</a>)</span>, Maxwell’s term</td>
+</tr>
+<tr>
+<td style="text-align: left;">Four-dimensional surfaces</td>
+<td style="text-align: left;">131, 163, 164<span class="math inline">\(\dagger\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;"><span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span>, GR when <span class="math inline">\(u^4=0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Non-singular potential, <span class="math inline">\(e^{-\lambda/r}/r\)</span></td>
+<td style="text-align: left;">68d<span class="math inline">\(\dagger\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">tested in <span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span> and not adopted, because the ranges it was given disagree with the spectrum of hydrogen. GR’s solutions are used for strong fields</td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: left;"><em>Matter fields</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">Mass shell, <span class="math inline">\(p_jp^j=\gamma^2c^2\)</span></td>
+<td style="text-align: left;">105</td>
+<td style="text-align: left;">cf. 6.24</td>
+<td style="text-align: left;"><span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Five-dimensional Dirac equation</td>
+<td style="text-align: left;">106–119<span class="math inline">\(\dagger\)</span></td>
+<td style="text-align: left;">6.26–6.32</td>
+<td style="text-align: left;"><span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span>, with an edge at <span class="math inline">\(x^4=0\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">Spin states and the nucleon octet</td>
+<td style="text-align: left;">pp. 120–122<span class="math inline">\(\dagger\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">replaced by the quark content of the <a class="wk" href="https://en.wikipedia.org/wiki/Standard_Model" title="The theory of the known particles and of three of the forces between them. (Wikipedia: Standard Model)" target="_blank" rel="noopener">Standard Model</a> <span class="citation" data-cites="steele2026grsm steele2026ym">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>, <a href="#ref-steele2026ym" role="doc-biblioref">2026h</a>)</span></td>
+</tr>
+<tr>
+<td colspan="4" style="text-align: left;"><em>Proposals</em></td>
+</tr>
+<tr>
+<td style="text-align: left;">Radiation pressure</td>
+<td style="text-align: left;">p. 102</td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">section <a href="#sec:prad" class="xref">S6.1</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Finite self-energy</td>
+<td style="text-align: left;">100–104<span class="math inline">\(\dagger\)</span></td>
+<td style="text-align: left;">—</td>
+<td style="text-align: left;">section <a href="#sec:self" class="xref">S6.2</a></td>
+</tr>
+<tr>
+<td style="text-align: left;">Viscosity in shocks</td>
+<td style="text-align: left;">165–172, p. 150</td>
+<td style="text-align: left;">ch. 12</td>
+<td style="text-align: left;">section <a href="#sec:shock" class="xref">S6.3</a></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Three subjects of the series have no counterpart in Table <a href="#tab:link" class="xref">S2</a>: thermodynamics far from equilibrium with inference <span class="citation" data-cites="steele2026fep">(<a href="#ref-steele2026fep" role="doc-biblioref">Steele 2026e</a>)</span>, black hole thermodynamics <span class="citation" data-cites="steele2026bhe">(<a href="#ref-steele2026bhe" role="doc-biblioref">Steele 2026b</a>)</span>, and <a class="wk" href="https://en.wikipedia.org/wiki/Conformal_gravity" title="A theory of gravity that is unchanged when all lengths are rescaled by a factor that may vary from place to place. (Wikipedia: Conformal gravity)" target="_blank" rel="noopener">conformal gravity</a> <span class="citation" data-cites="steele2026conf">(<a href="#ref-steele2026conf" role="doc-biblioref">Steele 2026d</a>)</span>. They start from the same laws, and the last two from the same geometry. They are developments of the later papers.</p>
+</section>
+<section id="sec:errata" class="level1"><h1><span class="secno">S5</span> Errors in the printed sources</h1>
+<p>Carrying out every step also checks the source. Sixteen errors were found in the printed report, and are listed in Table <a href="#tab:errata" class="xref">S3</a>. Nine of them (rows 1–5, 7–9 and 11) concern steps used by <span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span> and are recorded there as well. Most are slips of sign, index or label. With each corrected, the later steps go through as the source states them. Two change a result. The sign in Eq. 68d decides whether the electrostatic potential is singular. The book prints the corrected sign. The correction is attributed to Dan Ross, in an account by Williams of an informal review <span class="citation" data-cites="williamsAtO">(<a href="#ref-williamsAtO" role="doc-biblioref">Williams 2009, 29</a>)</span>; the reconstruction reached it independently from the report. The coefficient in Eq. 104 changes the energy of the model in section <a href="#sec:self" class="xref">S6.2</a> by a factor of three.</p>
+<div id="tab:errata">
+<table>
+<caption><b>Table S3.</b> Errors in the printed report <span class="citation" data-cites="williams1980">(<a href="#ref-williams1980" role="doc-biblioref">Williams 1980</a>)</span> and their corrections.</caption>
+<thead>
+<tr>
+<th style="text-align: left;"></th>
+<th style="text-align: left;">place</th>
+<th style="text-align: left;">printed</th>
+<th style="text-align: left;">corrected</th>
+</tr>
+</thead>
+<tbody>
+<tr>
+<td style="text-align: left;">1</td>
+<td style="text-align: left;">Eq. 9</td>
+<td style="text-align: left;"><span class="math inline">\(-F\,dq\)</span> in <span class="math inline">\(dK\)</span>, and <span class="math inline">\((\partial K/\partial q)_v=\phi F\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(+F\,dq\)</span>, and <span class="math inline">\(F\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">2</td>
+<td style="text-align: left;">Eq. 10</td>
+<td style="text-align: left;"><span class="math inline">\(+q\,dF\)</span> in <span class="math inline">\(dG\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-q\,dF\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">3</td>
+<td style="text-align: left;">Eq. 11, relation 2</td>
+<td style="text-align: left;"><span class="math inline">\(\phi&#39;\)</span> a function of position</td>
+<td style="text-align: left;">a function of velocity</td>
+</tr>
+<tr>
+<td style="text-align: left;">4</td>
+<td style="text-align: left;">Eq. 14</td>
+<td style="text-align: left;">second-order coefficients <span class="math inline">\(2U_{qS}\)</span>, <span class="math inline">\(U_{SS}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(U_{qS}\)</span>, <span class="math inline">\(\tfrac 12U_{SS}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">5</td>
+<td style="text-align: left;">Eq. 18</td>
+<td style="text-align: left;"><span class="math inline">\(c^2\)</span> and <span class="math inline">\(h_{11}v^2\)</span> multiplied under the root</td>
+<td style="text-align: left;">subtracted, <span class="math inline">\(A=\sqrt{c^2-h_{11}v^2}\)</span> (no cross term, <span class="math inline">\(h_{00}=1\)</span>)</td>
+</tr>
+<tr>
+<td style="text-align: left;">6</td>
+<td style="text-align: left;">p. 81</td>
+<td style="text-align: left;"><span class="math inline">\(dq^0/dt=c^2-u^au^a\)</span></td>
+<td style="text-align: left;"><span class="math inline">\((dq^0/dt)^2=c^2-v^2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">7</td>
+<td style="text-align: left;">p. 81</td>
+<td style="text-align: left;">time factor <span class="math inline">\(c^2\gamma/\sqrt{1-\beta^2}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\gamma/(c^2\sqrt{1-\beta^2})\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">8</td>
+<td style="text-align: left;">Eq. 68d</td>
+<td style="text-align: left;"><span class="math inline">\(+\)</span> sign of the term in <span class="math inline">\(\partial\bar E/\partial\gamma\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(-\)</span> sign; with the printed sign the identity <span class="math inline">\(dF=0\)</span> fails</td>
+</tr>
+<tr>
+<td style="text-align: left;">9</td>
+<td style="text-align: left;">Eq. 109</td>
+<td style="text-align: left;"><span class="math inline">\(A=\bigl(\begin{smallmatrix}0&amp;I\\I&amp;0\end{smallmatrix}\bigr)\)</span>, which does not anticommute with the other matrices</td>
+<td style="text-align: left;"><span class="math inline">\(A=\bigl(\begin{smallmatrix}0&amp;iI\\-iI&amp;0\end{smallmatrix}\bigr)\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">10</td>
+<td style="text-align: left;">p. 118</td>
+<td style="text-align: left;"><span class="math inline">\(F_{30}=+E_3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(F_{30}=-E_3\)</span>, by antisymmetry</td>
+</tr>
+<tr>
+<td style="text-align: left;">11</td>
+<td style="text-align: left;">Eq. 163</td>
+<td style="text-align: left;"><span class="math inline">\(2\hat g_{04}f_{,1}\)</span> in <span class="math inline">\(A_{01}\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\hat g_{04}f_{,1}+\hat g_{14}f_{,0}\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">12</td>
+<td style="text-align: left;">p. 158</td>
+<td style="text-align: left;"><span class="math inline">\(\sin^{-2}\theta\)</span> in the determinant</td>
+<td style="text-align: left;"><span class="math inline">\(\sin^2\theta\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">13</td>
+<td style="text-align: left;">p. 159</td>
+<td style="text-align: left;"><span class="math inline">\(\{{}^1_{21}\}=1/r\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(\{{}^2_{21}\}=1/r\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">14</td>
+<td style="text-align: left;">p. 121</td>
+<td style="text-align: left;"><span class="math inline">\(S_1\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(S_2\)</span></td>
+</tr>
+<tr>
+<td style="text-align: left;">15</td>
+<td style="text-align: left;">p. 122</td>
+<td style="text-align: left;"><span class="math inline">\(t_3=u_2+u_3\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(t_3=u_1+u_2\)</span>, as the table of results requires</td>
+</tr>
+<tr>
+<td style="text-align: left;">16</td>
+<td style="text-align: left;">Eq. 104</td>
+<td style="text-align: left;">coefficient <span class="math inline">\(1/16\)</span></td>
+<td style="text-align: left;"><span class="math inline">\(3/16\)</span></td>
+</tr>
+</tbody>
+</table>
+</div>
+<p>Two errors were found in the book, in parts that the series does not use.</p>
+<ul>
+<li><p><strong>Eq. 10.19</strong> prints <span class="math inline">\(\sqrt{4\pi\varepsilon_0G}\)</span> with the value <span class="math inline">\(2.4296\times10^{-11}\)</span> C kg<span class="math inline">\(^{-1}\)</span>, which is that of <span class="math inline">\(\sqrt{\varepsilon_0G}\)</span>. The value is the one used afterwards.</p></li>
+<li><p><strong>Eq. 8.22</strong> replaces the sum <span class="math inline">\(\sum_{n\ge0}X^{n^2}\)</span>, with <span class="math inline">\(X=e^{-h\nu/k_BT}\)</span>, by <span class="math inline">\((1-X)^{-(1+\delta)}\)</span> with <span class="math inline">\(\delta\)</span> constant. The sum is a theta function, and no constant <span class="math inline">\(\delta\)</span> reproduces it: the term in <span class="math inline">\(X\)</span> requires <span class="math inline">\(\delta=0\)</span>, which then gives a term in <span class="math inline">\(X^2\)</span> that the sum does not have. The law of black-body radiation in the series is Planck’s.</p></li>
+</ul>
+</section>
+<section id="sec:proposals" class="level1"><h1><span class="secno">S6</span> Williams’ proposals in their original form</h1>
+<p>The original treatment goes beyond recovery at several points. Three of its proposals are not taken up by the later papers, and are given here so that they can be judged on their own terms. The first two depend on a field with a component along the mass axis. In five dimensions the field tensor has a fifth row, written <span class="math inline">\((V_0,\bar V)\)</span>. In the recovered electromagnetism the fields do not depend on the mass coordinate, and such a component has no source when mass is conserved. If there is no free scalar wave it vanishes <span class="citation" data-cites="steele2026srem">(<a href="#ref-steele2026srem" role="doc-biblioref">Steele 2026g</a>)</span>, and the predictions are Maxwell’s. The proposals describe what a nonzero <span class="math inline">\(V\)</span> field would do.</p>
+<section id="sec:prad" class="level2"><h2><span class="secno">S6.1</span> Reduced radiation pressure</h2>
+<p>The isotropic part of the stress of the field, with its <span class="math inline">\(V\)</span> components included, gives the pressure (report, p. 102) <span id="eq-27" class="eqn" style="display:block;position:relative"><span class="math display">\[p=-\frac{E^2+B^2+3V_0^2-V^2}{24\pi} .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S27)</span></span> For <span class="math inline">\(V=V_0=0\)</span> its magnitude is one third of the energy density, the ordinary pressure of isotropic radiation. The magnitude is reduced when <span id="eq-28" class="eqn" style="display:block;position:relative"><span class="math display">\[0&lt;V^2-3V_0^2&lt;2\,(E^2+B^2) .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S28)</span></span> The theory does not fix the size of the <span class="math inline">\(V\)</span> field. A measured pressure that agrees with Maxwell’s theory at known <span class="math inline">\(E\)</span> and <span class="math inline">\(B\)</span> therefore limits a small <span class="math inline">\(V^2-3V_0^2\)</span> from above.</p>
+</section>
+<section id="sec:self" class="level2"><h2><span class="secno">S6.2</span> Finite self-energy</h2>
+<p>The energy of a point charge is infinite in Maxwell’s theory. The report considers a uniform sphere of mass <span class="math inline">\(m\)</span>, charge <span class="math inline">\(e\)</span> and radius <span class="math inline">\(R\)</span>, and supposes that <span class="math inline">\(V_0=k/R\)</span>, with <span class="math inline">\(k\)</span> a constant (Eqs. 100–102). In SI units, with <span class="math inline">\(emk/a_0&gt;0\)</span>, its free energy is <span id="eq-29" class="eqn" style="display:block;position:relative"><span class="math display">\[G(R)=G_0-\frac{e^2}{4\pi\varepsilon_0R}+\frac{3emk}{4\pi a_0R^4} .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S29)</span></span> The last term is positive and dominates at small <span class="math inline">\(R\)</span>. Setting <span class="math inline">\(G&#39;(R)=0\)</span> gives a stable radius, <span id="eq-30" class="eqn" style="display:block;position:relative"><span class="math display">\[R_0=\left(\frac{12\,mk\,\varepsilon_0}{e\,a_0}\right)^{\!1/3},\qquad G(R_0)=G_0-\frac{3e^2}{16\pi\varepsilon_0R_0},\qquad G&#39;&#39;(R_0)=\frac{3e^2}{4\pi\varepsilon_0R_0^3}&gt;0 .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S30)</span></span> Both energy terms take the potential at its final value while the charge is assembled. If the potentials grow in proportion to the charge, each term acquires a factor <span class="math inline">\(\tfrac 12\)</span>; <span class="math inline">\(R_0\)</span> is then unchanged and <span class="math inline">\(G(R_0)-G_0\)</span> is halved. The form of <span class="math inline">\(V_0\)</span> is supposed and <span class="math inline">\(k\)</span> is not determined by the theory, so the result shows how a finite radius could arise in a model of this kind. It does not predict the radius, and it is not a calculation of the field energy in Maxwell’s theory.</p>
+</section>
+<section id="sec:shock" class="level2"><h2><span class="secno">S6.3</span> Viscosity inside a shock</h2>
+<p>The original treatment takes the density itself as the fifth coordinate, <span class="math inline">\(x^4=\gamma(x)/a_0\)</span>, with <span class="math inline">\(a_0\)</span> a constant. A gradient of density then tilts the four-dimensional surface in the fifth direction and adds a stress quadratic in the gradient. In one dimension <span id="eq-31" class="eqn" style="display:block;position:relative"><span class="math display">\[t_{xx}=P\left[1-\frac{1}{a_0^2}\left(\frac{\partial\gamma}{\partial x}\right)^{\!2}\right]+\eta\,\frac{du}{dx} .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S31)</span></span> In a steady shock mass is conserved, <span class="math inline">\(\gamma u=k_1\)</span> with <span class="math inline">\(u\)</span> the speed of the flow, so <span class="math inline">\(\partial\gamma/\partial x=-(k_1/u^2)\,du/dx\)</span> and <span id="eq-32" class="eqn" style="display:block;position:relative"><span class="math display">\[t_{xx}=P+\eta_{\rm eff}\,\frac{du}{dx},\qquad \eta_{\rm eff}=\eta-\frac{P\,k_1^2}{a_0^2\,u^4}\,\frac{du}{dx} .\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S32)</span></span> Here <span class="math inline">\(u^4\)</span> is the fourth power of the flow speed, not the component of velocity along the mass axis. In a compressive shock <span class="math inline">\(du/dx&lt;0\)</span>, so the effective viscosity exceeds the ordinary one and the shock front is expected to be thicker. Williams evaluated <span class="math inline">\(a_0\)</span> from shock data in this way <span class="citation" data-cites="williams2011">(<a href="#ref-williams2011" role="doc-biblioref">Williams 2011</a>, ch. 12)</span>.</p>
+<p>The series defines the coordinate differently, as the mass per unit of reference volume, <span class="math inline">\(x^4=\gamma J/a_0\)</span>, where <span class="math inline">\(J\)</span> is the ratio of the present to the reference volume of an element of matter <span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span>. Take the undisturbed material, of uniform density <span class="math inline">\(\gamma_1\)</span>, as the reference. Conservation of mass gives <span class="math inline">\(J=\gamma_1/\gamma\)</span>, so <span class="math inline">\(x^4=\gamma_1/a_0\)</span> on both sides of the shock and within it. The surface is not tilted and the additional stress is zero. With this definition ordinary compression conserves mass in the geometric sense as well, <span class="math inline">\(u^4=0\)</span>, which is the condition under which GR is recovered.</p>
+</section>
+<section id="sec:charge" class="level2"><h2><span class="secno">S6.4</span> Charge along the mass axis</h2>
+<p>A fourth proposal has been taken up. In five dimensions the continuity equation for charge contains a flow along the mass axis, <span id="eq-33" class="eqn" style="display:block;position:relative"><span class="math display">\[\frac{\partial\rho}{\partial t}+\bar\nabla\cdot\bar J+a_0\,\frac{\partial J_4}{\partial\gamma}=0\]</span><span style="position:absolute;right:0;top:50%;transform:translateY(-50%)">(S33)</span></span> (report, Eq. 72), which Williams interpreted as a modified conservation of charge. With the edge of the axis closed to the flow, <span class="math inline">\(J_4=0\)</span> at <span class="math inline">\(x^4=0\)</span>, and fields that vanish far along it, the charge of a closed system, integrated over the axis, is conserved exactly <span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span>.</p>
+</section>
+</section>
+<section id="sec:index" class="level1"><h1><span class="secno">S7</span> Code index</h1>
+<p>Table <a href="#tab:index" class="xref">S4</a> lists the code for section <a href="#sec:chain" class="xref">S3</a>. Paths are relative to <code>Layer1/</code> in the repository of <span class="citation" data-cites="steele2026grsm">(<a href="#ref-steele2026grsm" role="doc-biblioref">Steele 2026f</a>)</span>. The nine Sage scripts are in <code>Sage/</code> and the eleven <a class="wk" href="https://en.wikipedia.org/wiki/Lean_(proof_assistant)" title="A program that checks every step of a mathematical proof. (Wikipedia: Lean)" target="_blank" rel="noopener">Lean</a> modules, with 67 theorems, in <code>Lean/</code>; the output of each is in <code>sage-results/</code> and <code>lean-results/</code>. The identifications and premises of table <a href="#tab:chain" class="xref">S1</a> are hypotheses of these checks and not results of them. In particular, the modules for <b>[<a class="tag" href="code.html#mod-L1" title="Code map for L1">L1</a>]</b> take the ratio premise as given, and those for <b>[<a class="tag" href="code.html#mod-L3" title="Code map for L3">L3</a>]</b> take the inequality of Clausius as given. The Sage file for <b>[<a class="tag" href="code.html#mod-L4" title="Code map for L4">L4</a>]</b> and <b>[<a class="tag" href="code.html#mod-L5" title="Code map for L5">L5</a>]</b> tests <a class="wk" href="https://en.wikipedia.org/wiki/Definite_quadratic_form" title="An expression in squares and products that is positive unless every variable is zero. (Wikipedia: Definite quadratic form)" target="_blank" rel="noopener">positive-definite</a> forms in general, including 200 chosen at random in each of four and five dimensions. The composite argument of section <a href="#sec:L1" class="xref">S3.1</a>, the curvature of <span class="math inline">\(U\)</span> for a free body, equation <a href="#eq:uss" class="xref">(S16)</a>, the derivation of <span class="math inline">\(\phi\)</span> from the momentum, the argument for uniform motion and the signs of the four <a class="wk" href="https://en.wikipedia.org/wiki/Maxwell_relations" title="Four equalities between the ways in which pressure, volume, temperature and entropy change together. (Wikipedia: Maxwell relations)" target="_blank" rel="noopener">Maxwell relations</a> are short and are given in the text; for the Maxwell relations the code checks the equality of mixed derivatives on which they rest. The quantum condition is a postulate, and no tag refers to it.</p>
+<div id="tab:index">
+<table>
+<caption><b>Table S4.</b> Code that checks each step. The number of theorems in each Lean module is in brackets.</caption>
+<thead>
+<tr>
+<th style="text-align: left;">tag</th>
+<th style="text-align: left;">what is checked</th>
+<th style="text-align: left;">Sage</th>
+<th style="text-align: left;">Lean</th>
+<th>Explained in</th><th>Paper</th></tr>
+</thead>
+<tbody>
+<tr id="idx-L1">
+<td style="text-align: left;"> <b>[<a class="tag" href="code.html#mod-L1" title="Code map for L1">L1</a>]</b></td>
+<td style="text-align: left;">separation of the factor, and one <span class="math inline">\(\phi\)</span> for every system, from the ratio premise; ratio of energies</td>
+<td style="text-align: left;"><code>T1_1-3_integrating_factor</code></td>
+<td style="text-align: left;"><code>T1_1_IntegratingFactor</code> (3), <code>T1_1_Universality</code> (5)</td>
+<td class="ex"><a href="explainer.html#overview-chain">0 Overview: The step derived in full</a> · <a href="explainer.html#speed-factor">1 An absolute speed: One factor for every system</a> · <a href="explainer.html#speed-composite">1 An absolute speed: The premise follows if the pair has an integrating factor</a> · <a href="explainer.html#map-gateway1">5 The map: The first gateway: the laws become geometry</a> · <a href="explainer.html#speed-measure">1 An absolute speed: Measuring the factor</a> · <a href="explainer.html#time-two">3 Time and inertia: Two quantities called entropy</a></td><td><a href="manuscript.html#sec:intro">§1</a> <a href="manuscript.html#sec:map">§2</a> <a href="manuscript.html#sec:factor">§3.1</a> <a href="manuscript.html#sec:speed">§3.2</a> <a href="manuscript.html#sec:entropy">§3.4</a> <a href="manuscript.html#sec:gauge">§3.5</a> <a href="manuscript.html#sec:conclusions">§9</a> </td></tr>
+<tr id="idx-L2">
+<td style="text-align: left;"> <b>[<a class="tag" href="code.html#mod-L2" title="Code map for L2">L2</a>]</b></td>
+<td style="text-align: left;">no exchange if and only if <span class="math inline">\(\phi=0\)</span>; uniqueness of the zero; form of <span class="math inline">\(\phi\)</span> in Williams’ own derivation, with a control</td>
+<td style="text-align: left;"><code>velocity_factor_form</code></td>
+<td style="text-align: left;"><code>T1_2_AbsoluteVelocity</code> (7)</td>
+<td class="ex"><a href="explainer.html#time-path">3 Time and inertia: A length that adds up along a path</a> · <a href="explainer.html#time-factor">3 Time and inertia: The factor is the rate of a moving clock</a> · <a href="explainer.html#overview-chain">0 Overview: The step derived in full</a> · <a href="explainer.html#speed-absolute">1 An absolute speed: One absolute speed</a></td><td><a href="manuscript.html#sec:intro">§1</a> <a href="manuscript.html#sec:speed">§3.2</a> <a href="manuscript.html#sec:entropy">§3.4</a> <a href="manuscript.html#sec:conclusions">§9</a> </td></tr>
+<tr id="idx-L3">
+<td style="text-align: left;"> <b>[<a class="tag" href="code.html#mod-L3" title="Code map for L3">L3</a>]</b></td>
+<td style="text-align: left;"><a class="wk" href="https://en.wikipedia.org/wiki/State_function" title="A quantity fixed by the present state, whatever the history. (Wikipedia: State function)" target="_blank" rel="noopener">state function</a>; potentials; Maxwell relations; capacities; equilibrium</td>
+<td style="text-align: left;"><code>T1_4_maxwell_relations</code>, <code>T1_10_equilibrium</code></td>
+<td style="text-align: left;"><code>T1_3_Entropy</code> (5), <code>T1_4_MaxwellRelations</code> (7), <code>T1_10_Equilibrium</code> (6)</td>
+<td class="ex"><a href="explainer.html#overview-relation">0 Overview: One relation at the start</a> · <a href="explainer.html#speed-potentials">1 An absolute speed: Potentials and relations, as for a gas</a> · <a href="explainer.html#tests-checks">7 Inputs and tests: What the checks establish</a> · <a href="explainer.html#metric-stability">2 The metric: Stability gives a positive form</a></td><td><a href="manuscript.html#sec:intro">§1</a> <a href="manuscript.html#sec:factor">§3.1</a> <a href="manuscript.html#sec:metric">§3.3</a> <a href="manuscript.html#sec:checks">§7</a> </td></tr>
+<tr id="idx-L4">
+<td style="text-align: left;"> <b>[<a class="tag" href="code.html#mod-L4" title="Code map for L4">L4</a>]</b></td>
+<td style="text-align: left;">cancellation at first order; <a class="wk" href="https://en.wikipedia.org/wiki/Sylvester%27s_criterion" title="A test for whether a quadratic form is always positive. (Wikipedia: Sylvester’s criterion)" target="_blank" rel="noopener">Sylvester’s criterion</a></td>
+<td style="text-align: left;"><code>T1_5_stability_conditions</code></td>
+<td style="text-align: left;"><code>T1_5_Sylvester</code> (6)</td>
+<td class="ex"><a href="explainer.html#metric-stability">2 The metric: Stability gives a positive form</a> · <a href="explainer.html#tests-checks">7 Inputs and tests: What the checks establish</a></td><td><a href="manuscript.html#sec:metric">§3.3</a> <a href="manuscript.html#sec:checks">§7</a> </td></tr>
+<tr id="idx-L5">
+<td style="text-align: left;"> <b>[<a class="tag" href="code.html#mod-L5" title="Code map for L5">L5</a>]</b></td>
+<td style="text-align: left;">Lorentzian form; <a class="wk" href="https://en.wikipedia.org/wiki/Schur_complement" title="What is left of a quadratic form after one variable has been eliminated. (Wikipedia: Schur complement)" target="_blank" rel="noopener">Schur complement</a>; <a class="wk" href="https://en.wikipedia.org/wiki/Metric_signature" title="How many plus and minus signs a metric has. (Wikipedia: Metric signature)" target="_blank" rel="noopener">signature</a> <span class="math inline">\((1,n)\)</span>; flat limit</td>
+<td style="text-align: left;"><code>T1_6_stability_metric</code>, <code>T1_6_general_lorentzian_necessity</code></td>
+<td style="text-align: left;"><code>T1_6_StabilityMetric</code> (11), <code>T1_6_SignatureNecessity</code> (4), <code>T1_6_SignatureInertia</code> (7)</td>
+<td class="ex"><a href="explainer.html#metric-interval">2 The metric: Two identifications give the interval</a> · <a href="explainer.html#metric-signature">2 The metric: The signature is Lorentzian</a> · <a href="explainer.html#tests-checks">7 Inputs and tests: What the checks establish</a> · <a href="explainer.html#overview-chain">0 Overview: The step derived in full</a> · <a href="explainer.html#map-gateway1">5 The map: The first gateway: the laws become geometry</a></td><td><a href="manuscript.html#sec:intro">§1</a> <a href="manuscript.html#sec:map">§2</a> <a href="manuscript.html#sec:metric">§3.3</a> <a href="manuscript.html#sec:gauge">§3.5</a> <a href="manuscript.html#sec:checks">§7</a> <a href="manuscript.html#sec:conclusions">§9</a> </td></tr>
+<tr id="idx-L6">
+<td style="text-align: left;"> <b>[<a class="tag" href="code.html#mod-L6" title="Code map for L6">L6</a>]</b></td>
+<td style="text-align: left;"><a class="wk" href="https://en.wikipedia.org/wiki/Levi-Civita_connection" title="The rule for comparing vectors at neighbouring points that is fixed by the metric. (Wikipedia: Levi-Civita connection)" target="_blank" rel="noopener">Levi-Civita</a> and Weyl connections; gauge invariance; integrable and phase sectors</td>
+<td style="text-align: left;"><code>T1_8_conformal_gauge</code>, <code>T1_8_weyl_integrability</code></td>
+<td style="text-align: left;"><code>T1_7_8_Connection</code> (6)</td>
+<td class="ex"><a href="explainer.html#gauge-gravity">4 Gauge field: Gravity: lengths are unchanged round a loop</a> · <a href="explainer.html#gauge-weyl">4 Gauge field: A variable unit gives a gauge vector</a> · <a href="explainer.html#gauge-phase">4 Gauge field: Electromagnetism: a phase and not a length</a> · <a href="explainer.html#gauge-charge">4 Gauge field: The charge of particles is a separate premise</a></td><td><a href="manuscript.html#sec:gauge">§3.5</a> <a href="manuscript.html#sec:sm">§4.7</a> </td></tr>
+</tbody>
+</table>
+</div>
+<h1 id="references">References</h1>
+<div id="refs" class="references csl-bib-body hanging-indent" data-entry-spacing="0" role="list">
+<div id="ref-caratheodory1909" class="csl-entry" role="listitem">
+Carathéodory, C. 1909. <span>“<span>Untersuchungen</span> <span class="nocase">ü</span>ber Die <span>Grundlagen</span> Der <span>Thermodynamik</span>.”</span> <em>Mathematische Annalen</em> 67 (3): 355–86. <a href="https://doi.org/10.1007/BF01450409">https://doi.org/10.1007/BF01450409</a>.
+</div>
+<div id="ref-london1927" class="csl-entry" role="listitem">
+London, F. 1927. <span>“<span>Quantenmechanische</span> <span>Deutung</span> Der <span>Theorie</span> von <span>Weyl</span>.”</span> <em>Zeitschrift f<span>ü</span>r Physik</em> 42 (5): 375–89. <a href="https://doi.org/10.1007/BF01397316">https://doi.org/10.1007/BF01397316</a>.
+</div>
+<div id="ref-lean4" class="csl-entry" role="listitem">
+Moura, Leonardo de, and Sebastian Ullrich. 2021. <span>“The <span>Lean</span> 4 Theorem Prover and Programming Language.”</span> In <em>Automated Deduction – CADE 28</em>, 12699:625–35. Lecture Notes in Computer Science. Cham: Springer International Publishing. <a href="https://doi.org/10.1007/978-3-030-79876-5_37">https://doi.org/10.1007/978-3-030-79876-5_37</a>.
+</div>
+<div id="ref-ruppeiner1995" class="csl-entry" role="listitem">
+Ruppeiner, George. 1995. <span>“<span>Riemannian</span> Geometry in Thermodynamic Fluctuation Theory.”</span> <em>Reviews of Modern Physics</em> 67 (3): 605–59. <a href="https://doi.org/10.1103/revmodphys.67.605">https://doi.org/10.1103/revmodphys.67.605</a>.
+</div>
+<div id="ref-steele2026bplus" class="csl-entry" role="listitem">
+Steele, Douglas. 2026a. <span>“A Probabilistic World and Its <span>Bayesian</span> Observers: Determinism as a Limit in <span>Dynamic</span> <span>Theory</span>.”</span> Preprints.org, version 1. <a href="https://doi.org/10.20944/preprints202612.2466.v1">https://doi.org/10.20944/preprints202612.2466.v1</a>.
+</div>
+<div id="ref-steele2026bhe" class="csl-entry" role="listitem">
+———. 2026b. <span>“Black Hole Thermodynamics in <span>Dynamic</span> <span>Theory</span>: <span>Hawking</span> Radiation, the Generalised Second Law and the Information Paradox.”</span> Submitted to Preprints.org.
+</div>
+<div id="ref-steele2026cp" class="csl-entry" role="listitem">
+———. 2026c. <span>“Classic Problems of Physics in <span>Dynamic</span> <span>Theory</span>.”</span> Submitted to Preprints.org.
+</div>
+<div id="ref-steele2026conf" class="csl-entry" role="listitem">
+———. 2026d. <span>“<span>Einstein</span> Gravity and Conformal Gravity on One Mass Axis: A Recovery from <span>Dynamic</span> <span>Theory</span>.”</span> Submitted to Preprints.org.
+</div>
+<div id="ref-steele2026fep" class="csl-entry" role="listitem">
+———. 2026e. <span>“Recovery of the <span>Free</span> <span>Energy</span> <span>Principle</span> from Physics.”</span> Preprints.org, version 1. <a href="https://doi.org/10.20944/preprints202612.1696.v1">https://doi.org/10.20944/preprints202612.1696.v1</a>.
+</div>
+<div id="ref-steele2026grsm" class="csl-entry" role="listitem">
+———. 2026f. <span>“Recovery of the Gravitational and Particle Sectors in <span>Dynamic</span> <span>Theory</span>.”</span> Preprints.org, version 2. <a href="https://doi.org/10.20944/preprints202611.0932.v2">https://doi.org/10.20944/preprints202611.0932.v2</a>.
+</div>
+<div id="ref-steele2026srem" class="csl-entry" role="listitem">
+———. 2026g. <span>“Special Relativity, Electromagnetism and <span>Newtonian</span> Mechanics in <span>Dynamic</span> <span>Theory</span>.”</span> Preprints.org, version 1. <a href="https://doi.org/10.20944/preprints202612.2214.v1">https://doi.org/10.20944/preprints202612.2214.v1</a>.
+</div>
+<div id="ref-steele2026ym" class="csl-entry" role="listitem">
+———. 2026h. <span>“The <span>Standard</span> <span>Model</span> Sector of <span>Dynamic</span> <span>Theory</span> Beyond Tree Level.”</span> Preprints.org, version 2. <a href="https://doi.org/10.20944/preprints202612.0774.v2">https://doi.org/10.20944/preprints202612.0774.v2</a>.
+</div>
+<div id="ref-mathlib2020" class="csl-entry" role="listitem">
+The mathlib Community. 2020. <span>“The <span>Lean</span> Mathematical Library.”</span> In <em>Proceedings of the 9th ACM SIGPLAN International Conference on Certified Programs and Proofs (CPP 2020)</em>, 367–81. <a href="https://doi.org/10.1145/3372885.3373824">https://doi.org/10.1145/3372885.3373824</a>.
+</div>
+<div id="ref-sagemath" class="csl-entry" role="listitem">
+The Sage Developers. 2026. <span>“<span>SageMath</span>, the <span>Sage</span> Mathematics Software System.”</span> <a href="https://github.com/sagemath/sage">https://github.com/sagemath/sage</a>.
+</div>
+<div id="ref-weinhold1975" class="csl-entry" role="listitem">
+Weinhold, F. 1975. <span>“Metric Geometry of Equilibrium Thermodynamics.”</span> <em>The Journal of Chemical Physics</em> 63 (6): 2479–83. <a href="https://doi.org/10.1063/1.431689">https://doi.org/10.1063/1.431689</a>.
+</div>
+<div id="ref-weyl1922" class="csl-entry" role="listitem">
+Weyl, Hermann. 1922. <em>Space–Time–Matter</em>. London: Methuen. <a href="https://www.gutenberg.org/ebooks/43006">https://www.gutenberg.org/ebooks/43006</a>.
+</div>
+<div id="ref-williams1980" class="csl-entry" role="listitem">
+Williams, Pharis E. 1980. <span>“<span>Dynamic</span> <span>Theory:</span> <span>A</span> <span>New</span> <span>View</span> of <span>Space,</span> <span>Time,</span> and <span>Matter</span>.”</span> LA-8370-MS. Los Alamos, NM: Los Alamos Scientific Laboratory. <a href="https://inis.iaea.org/records/ssjjw-96c02">https://inis.iaea.org/records/ssjjw-96c02</a>.
+</div>
+<div id="ref-williams1997" class="csl-entry" role="listitem">
+———. 1997. <span>“Thermodynamic Basis for the Constancy of the Speed of Light.”</span> <em>Modern Physics Letters A</em> 12 (35): 2725–38. <a href="https://doi.org/10.1142/S0217732397002867">https://doi.org/10.1142/S0217732397002867</a>.
+</div>
+<div id="ref-williams2001" class="csl-entry" role="listitem">
+———. 2001. <span>“Mechanical <a class="wk" href="https://en.wikipedia.org/wiki/Entropy" title="A measure of how many arrangements a state allows; it does not decrease in an isolated system. (Wikipedia: Entropy)" target="_blank" rel="noopener">Entropy</a> and Its Implications.”</span> <em>Entropy</em> 3 (3): 76–115. <a href="https://doi.org/10.3390/e3030076">https://doi.org/10.3390/e3030076</a>.
+</div>
+<div id="ref-williamsAtO" class="csl-entry" role="listitem">
+———. 2009. <span>“<span>Physics:</span> <span>Against</span> the <span>Odds</span>.”</span> Williams Research.
+</div>
+<div id="ref-williams2011" class="csl-entry" role="listitem">
+———. 2011. <span>“<span>The</span> <span>Dynamic</span> <span>Theory:</span> <span>A</span> <span>New</span> <span>View</span> of <span>Space-Time-Matter</span>.”</span> Williams Research.
+</div>
+</div>
+</section>
+
+<footer>© 2026 Douglas Steele. Text CC BY 4.0. Built 27 December 2026 from the LaTeX sources of the paper and its code; the PDFs are the version of record.</footer>
+</main></body></html>
